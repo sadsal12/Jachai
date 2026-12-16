@@ -283,6 +283,20 @@
                     android:text="@string/btn_share"
                     android:visibility="gone"
                     app:icon="@drawable/ic_share" />
+
+                <!-- Reads the verdict and advice out loud (hidden when the phone has no voice for the language) -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_read_aloud"
+                    style="@style/Button.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="20dp"
+                    android:minHeight="64dp"
+                    android:text="@string/btn_read_aloud"
+                    android:visibility="gone"
+                    app:icon="@drawable/ic_volume" />
             </LinearLayout>
         </ScrollView>
 

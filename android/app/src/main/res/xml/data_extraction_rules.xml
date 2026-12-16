@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: keep settings and history in backups, never the sign-in session or a pending payment. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="jachai_session.xml" />
+        <exclude domain="sharedpref" path="jachai_pay.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="jachai_session.xml" />
+        <exclude domain="sharedpref" path="jachai_pay.xml" />
+    </device-transfer>
+</data-extraction-rules>

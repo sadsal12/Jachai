@@ -50,6 +50,41 @@
                 app:tint="@color/text_primary" />
         </LinearLayout>
 
+        <!-- Shown only when needed: no connection, or Premium has ended -->
+        <TextView
+            android:id="@+id/offline_banner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/page_padding"
+            android:layout_marginEnd="@dimen/page_padding"
+            android:layout_marginBottom="8dp"
+            android:accessibilityLiveRegion="polite"
+            android:background="@drawable/bg_card_soft"
+            android:minHeight="48dp"
+            android:padding="14dp"
+            android:text="@string/offline_banner"
+            android:textColor="@color/text_primary"
+            android:textSize="17sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/plan_banner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/page_padding"
+            android:layout_marginEnd="@dimen/page_padding"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_card_soft"
+            android:backgroundTint="@color/accent_soft"
+            android:clickable="true"
+            android:focusable="true"
+            android:minHeight="48dp"
+            android:padding="14dp"
+            android:textColor="@color/text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
         <FrameLayout
             android:id="@+id/pages"
             android:layout_width="match_parent"

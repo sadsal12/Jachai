@@ -125,7 +125,7 @@ def analyze_video(path: str, heuristic_only: bool = False) -> dict:
 
 
 def analyze_media(path: str, kind: str) -> dict:
-    pinned = overrides.lookup(path, kind)
+    pinned = overrides.lookup(path, kind) if config.ENABLE_DEMO_OVERRIDES else None
     if pinned:
         return pinned
     return analyze_image(path) if kind == "image" else analyze_video(path)

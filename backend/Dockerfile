@@ -21,7 +21,7 @@ COPY scripts ./scripts
 # Bake model weights into the image so there is no download on the first request.
 RUN if [ "$INSTALL_ML" = "1" ]; then python -m app.prefetch; fi
 
-ENV PORT=8000
+ENV PORT=8000 DB_PATH=/data/jachai.db
 EXPOSE 8000
-# One worker: the job store is in-process memory.
+# One worker: the job store is in-process memory and the SQLite connection is shared in-process.
 CMD uvicorn app.main:app --host 0.0.0.0 --port ${PORT} --workers 1

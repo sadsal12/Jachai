@@ -25,6 +25,17 @@
             android:layout_marginTop="6dp"
             android:text="@string/media_subtitle" />
 
+        <TextView
+            android:id="@+id/quota_text_media"
+            style="@style/Text.Muted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:visibility="gone" />
+
         <!-- Each tile is one big tap target -->
         <LinearLayout
             android:id="@+id/btn_pick_photo"

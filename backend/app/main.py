@@ -4,10 +4,14 @@ import tempfile
 from contextlib import asynccontextmanager
 from functools import partial
 
-from fastapi import BackgroundTasks, FastAPI, File, HTTPException, UploadFile
+from typing import Callable, Optional
+
+from fastapi import BackgroundTasks, Depends, FastAPI, File, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
-from . import __version__, classifier, config, hoax_matcher, jobs, media_pipeline, mock, ocr, text_check, docs_portal
+from . import (__version__, auth, classifier, config, db, docs_portal, entitlements, hoax_matcher, jobs,
+               media_pipeline, mock, ocr, payments, text_check)
+from .auth import Caller
 from .schemas import JobCreated, Result, TextRequest
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -16,6 +20,12 @@ log = logging.getLogger("jachai")
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    problems = config.check_startup()
+    for p in problems:
+        log.error("config: %s", p)
+    if problems:
+        raise RuntimeError("Refusing to start in production: " + "; ".join(problems))
+    db.init()
     hoax_matcher.entries()
     ocr.status()
     if not config.MOCK_MODE and config.ENABLE_ML and not os.getenv("TESTING"):
@@ -31,8 +41,26 @@ app = FastAPI(
     docs_url="/api/docs",
     redoc_url="/api/redoc",
 )
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+# The Android app doesn't need CORS; this only lets the listed web pages call the API from a browser.
+app.add_middleware(CORSMiddleware, allow_origins=config.CORS_ORIGINS, allow_methods=["GET", "POST"],
+                   allow_headers=["Authorization", "Content-Type", "Idempotency-Key", "X-Jachai-Device"])
 app.include_router(docs_portal.router)
+app.include_router(auth.router)
+app.include_router(entitlements.router)
+app.include_router(payments.router)
+
+
+def _caller(caller: Optional[Caller] = Depends(auth.optional_user)) -> Optional[Caller]:
+    if caller is None and config.REQUIRE_AUTH:
+        auth.fail(401, "login_required")
+    return caller
+
+
+def _charge(caller: Optional[Caller], key: Optional[str], create_job: Callable[[], str]) -> str:
+    """Counts the check against the caller's plan (402 when the free checks are used up)."""
+    if caller is None:  # only when REQUIRE_AUTH is off (local experiments)
+        return create_job()
+    return entitlements.charge_check(caller.id, key, create_job)
 
 
 @app.get("/health")
@@ -46,13 +74,15 @@ def health():
 
 
 @app.post("/verify/media", response_model=JobCreated, status_code=202)
-async def verify_media(background: BackgroundTasks, file: UploadFile = File(...)):
+async def verify_media(background: BackgroundTasks, file: UploadFile = File(...),
+                       caller: Optional[Caller] = Depends(_caller),
+                       idempotency_key: Optional[str] = Header(None)):
     kind = media_pipeline.detect_kind(file.content_type, file.filename)
     if kind is None:
         raise HTTPException(415, f"Unsupported file type: {file.content_type or file.filename}")
 
     if config.MOCK_MODE:
-        return JobCreated(job_id=mock.submit(kind))
+        return JobCreated(job_id=_charge(caller, idempotency_key, lambda: mock.submit(kind)))
 
     suffix = os.path.splitext(file.filename or "")[1] or (".mp4" if kind == "video" else ".jpg")
     limit = config.MAX_UPLOAD_MB * 1024 * 1024
@@ -69,7 +99,21 @@ async def verify_media(background: BackgroundTasks, file: UploadFile = File(...)
         os.remove(tmp.name)
         raise HTTPException(400, "Empty file")
 
-    job = jobs.store.create(kind)
+    created: list[jobs.Job] = []
+
+    def create() -> str:
+        created.append(jobs.store.create(kind))
+        return created[0].id
+
+    try:
+        job_id = _charge(caller, idempotency_key, create)
+    except HTTPException:
+        os.remove(tmp.name)
+        raise
+    if not created:  # a repeated request: the first upload's job is already running
+        os.remove(tmp.name)
+        return JobCreated(job_id=job_id)
+    job = created[0]
     background.add_task(jobs.run_job, job,
                         work=partial(media_pipeline.analyze_media, tmp.name, kind),
                         fallback=partial(media_pipeline.fallback_media, tmp.name, kind),
@@ -79,14 +123,25 @@ async def verify_media(background: BackgroundTasks, file: UploadFile = File(...)
 
 
 @app.post("/verify/text", response_model=JobCreated, status_code=202)
-async def verify_text(body: TextRequest, background: BackgroundTasks):
+async def verify_text(body: TextRequest, background: BackgroundTasks,
+                      caller: Optional[Caller] = Depends(_caller),
+                      idempotency_key: Optional[str] = Header(None)):
+    if not body.text.strip():
+        raise HTTPException(400, "Empty text")
     if config.MOCK_MODE:
-        return JobCreated(job_id=mock.submit("text"))
-    job = jobs.store.create("text")
-    background.add_task(jobs.run_job, job,
-                        work=partial(text_check.check_claim, body.text),
-                        fallback=text_check.fallback_claim)
-    return JobCreated(job_id=job.id)
+        return JobCreated(job_id=_charge(caller, idempotency_key, lambda: mock.submit("text")))
+    created: list[jobs.Job] = []
+
+    def create() -> str:
+        created.append(jobs.store.create("text"))
+        return created[0].id
+
+    job_id = _charge(caller, idempotency_key, create)
+    if created:
+        background.add_task(jobs.run_job, created[0],
+                            work=partial(text_check.check_claim, body.text),
+                            fallback=text_check.fallback_claim)
+    return JobCreated(job_id=job_id)
 
 
 @app.get("/result/{job_id}", response_model=Result)

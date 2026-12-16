@@ -12,7 +12,11 @@ from app.main import app
 
 @pytest.fixture()
 def client():
+    """Signed in on a trial (unlimited checks), so these tests exercise the pipeline, not the quota."""
+    from conftest import auth_headers, signup
+
     with TestClient(app) as c:
+        c.headers.update(auth_headers(signup(c, plan="trial")))
         yield c
 
 
@@ -132,11 +136,14 @@ def test_mock_mode_alternates(client, monkeypatch):
     import app.mock as mock
 
     monkeypatch.setattr(config, "MOCK_MODE", True)
-    verdicts = []
+    verdicts, ids = [], []
     for _ in range(2):
         job_id = client.post("/verify/media", files={"file": ("x.jpg", b"x", "image/jpeg")}).json()["job_id"]
-        assert job_id == mock.MOCK_JOB_ID
+        assert job_id.startswith(mock.MOCK_JOB_PREFIX)
         assert client.get(f"/result/{job_id}").json()["status"] == "pending"
-        mock._state["submitted"] -= 5  # skip the simulated delay
+        count, kind, submitted = mock._jobs[job_id]
+        mock._jobs[job_id] = (count, kind, submitted - 5)  # skip the simulated delay
         verdicts.append(_result(client, job_id)["verdict"])
+        ids.append(job_id)
     assert set(verdicts) == {"red", "green"}
+    assert len(set(ids)) == 2  # every check gets its own id, so app history counts each one

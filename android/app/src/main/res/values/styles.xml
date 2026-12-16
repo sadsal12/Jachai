@@ -82,11 +82,54 @@
         <item name="android:textSize">17sp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
+        <!-- Narrow side padding and room for a 2nd line: at Extra large text "This week" wraps
+             instead of being cut to "This w…". -->
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:maxLines">2</item>
         <item name="android:textColor">@color/segment_text</item>
         <item name="backgroundTint">@color/segment_bg</item>
         <item name="strokeColor">@color/outline</item>
         <item name="iconTint">@color/segment_text</item>
         <item name="iconGravity">textStart</item>
         <item name="iconSize">22dp</item>
+    </style>
+
+    <!-- Text fields: big text, big box, error shown below the field and read out by TalkBack. -->
+    <style name="Field" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+        <item name="hintTextAppearance">@style/Field.Hint</item>
+        <item name="errorTextAppearance">@style/Field.Error</item>
+        <item name="helperTextTextAppearance">@style/Field.Error</item>
+    </style>
+
+    <style name="Field.Hint" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="Field.Error" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="Field.Input" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">60dp</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <!-- A low-emphasis text-only action ("Skip", "Log in instead") that is still a full-size touch target. -->
+    <style name="Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
     </style>
 </resources>

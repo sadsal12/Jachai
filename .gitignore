@@ -91,6 +91,7 @@ htmlcov/
 .hf-cache/
 backend/.cache/
 backend/models/
+backend/state/
 *.pt
 *.pth
 *.bin

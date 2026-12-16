@@ -9,3 +9,5 @@ opencv-python-headless>=4.10,<5
 rapidfuzz>=3.9
 pytesseract>=0.3.13
 mcp>=2.0.0
+# SSLCommerz + SMS gateway calls
+httpx>=0.27

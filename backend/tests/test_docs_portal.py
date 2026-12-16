@@ -1,3 +1,4 @@
+from pathlib import Path
 import os
 import json
 import pytest
@@ -66,6 +67,9 @@ def test_docs_status_telemetry():
 
 def test_team_image_retrieval():
     """Verify that team photos can be retrieved safely."""
+    team_dir = Path(__file__).resolve().parents[2] / "video" / "public" / "team"
+    if not (team_dir / "rumman.jpg").is_file():
+        pytest.skip("team photos are gitignored; present only on the team's machines")
     res_rumman = get_team_image("rumman.jpg")
     assert res_rumman.status_code == 200
     assert len(res_rumman.body) > 1000
@@ -75,6 +79,12 @@ def test_team_image_retrieval():
 
     res_sami2 = get_team_image("sami2.jpg")
     assert res_sami2.status_code == 200
+
+
+def test_team_image_rejects_paths():
+    for bad in ("..\..\app\config.py", ".env", "../x.jpg"):
+        with pytest.raises(Exception):
+            get_team_image(bad)
 
 
 def test_access_control_and_admin_unlock():

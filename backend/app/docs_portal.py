@@ -5,6 +5,7 @@ Provides public/scheduled access control, admin management, live system metrics,
 
 import os
 import json
+import secrets
 import time
 from datetime import datetime, timezone
 from typing import Dict, Any, Optional
@@ -30,19 +31,27 @@ class AdminConfigRequest(BaseModel):
 
 
 _in_memory_cfg: Optional[Dict[str, Any]] = None
+# The admin token never lives in the repo: DOCS_ADMIN_TOKEN, or a random one per process (admin effectively off).
+_ADMIN_TOKEN = config.DOCS_ADMIN_TOKEN or secrets.token_urlsafe(24)
+
+
+def _with_token(cfg: Dict[str, Any]) -> Dict[str, Any]:
+    out = dict(cfg)
+    out["admin_token"] = _ADMIN_TOKEN
+    return out
 
 
 def get_docs_config() -> Dict[str, Any]:
     """Reads persistent docs configuration with in-memory caching."""
     global _in_memory_cfg
     if _in_memory_cfg is not None:
-        return dict(_in_memory_cfg)
+        return _with_token(_in_memory_cfg)
 
     if os.path.exists(CONFIG_FILE):
         try:
             with open(CONFIG_FILE, "r", encoding="utf-8") as f:
                 _in_memory_cfg = json.load(f)
-                return dict(_in_memory_cfg)
+                return _with_token(_in_memory_cfg)
         except Exception:
             pass
 
@@ -52,7 +61,6 @@ def get_docs_config() -> Dict[str, Any]:
         "override_active": True,
         "schedule_start": "2026-06-10T00:00:00Z",
         "schedule_end": "2026-06-14T23:59:59Z",
-        "admin_token": "jachai-admin-2026",
         "project_name": "Jachai (যাচাই)",
         "tagline": "Real-Time AI Misinformation Verification Platform for Citizens",
         "team_name": "Team Jachai",
@@ -108,17 +116,17 @@ def get_docs_config() -> Dict[str, Any]:
         ],
         "custom_notes": ""
     }
-    return dict(_in_memory_cfg)
+    return _with_token(_in_memory_cfg)
 
 
 def save_docs_config(cfg: Dict[str, Any]):
     """Persists docs configuration to in-memory state and disk."""
     global _in_memory_cfg
-    _in_memory_cfg = dict(cfg)
+    _in_memory_cfg = {k: v for k, v in cfg.items() if k != "admin_token"}
     try:
         os.makedirs(os.path.dirname(CONFIG_FILE), exist_ok=True)
         with open(CONFIG_FILE, "w", encoding="utf-8") as f:
-            json.dump(cfg, f, indent=2, ensure_ascii=False)
+            json.dump(_in_memory_cfg, f, indent=2, ensure_ascii=False)
     except Exception:
         # Graceful fallback in environments with restricted file permissions
         pass
@@ -189,6 +197,8 @@ def get_live_metrics() -> Dict[str, Any]:
 @router.get("/docs/team-image/{filename}")
 def get_team_image(filename: str):
     """Serves team pictures safely with fallback."""
+    if filename != os.path.basename(filename) or "\\" in filename or filename.startswith("."):
+        raise HTTPException(404, "Team member image not found")
     candidate_paths = [
         os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "video", "public", "team", filename)),
         os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "video_gemini", "public", "team", filename)),
@@ -1085,26 +1095,26 @@ def render_full_docs_html(cfg: Dict[str, Any], metrics: Dict[str, Any], is_admin
           <div class="pitch-box">
             <h3>Free Citizen Tier</h3>
             <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary); margin: 8px 0;">৳0</div>
-            <p>Up to 5 checks/day for every citizen. Core public good commitment.</p>
+            <p>5 checks in any 24 hours for every citizen. Core public good commitment.</p>
             <ul>
               <li>Text &amp; screenshot hoax checking</li>
               <li>Bilingual explanations</li>
-              <li>Zero tracking or account signup</li>
+              <li>Free account: phone + email, verified by one-time code</li>
             </ul>
           </div>
           <div class="pitch-box" style="border: 2px solid var(--primary);">
             <div class="badge badge-post" style="margin-bottom: 8px;">MOST POPULAR</div>
-            <h3>Family Guardian Plan</h3>
-            <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary); margin: 8px 0;">৳149 / month</div>
-            <p>Purchased by adult children to safeguard up to 4 devices (parents &amp; grandparents).</p>
+            <h3>Premium</h3>
+            <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary); margin: 8px 0;">৳149 / 30 days</div>
+            <p>Or ৳1,200 / 365 days. 7-day free trial. Often bought by adult children, who log in on their parents&#8217; phones.</p>
             <ul>
               <li>Unlimited text, image, and video checks</li>
-              <li>Floating bubble overlay on all devices</li>
-              <li>Priority inference queue</li>
+              <li>Floating bubble overlay</li>
+              <li>Monthly &amp; all-time insights</li>
             </ul>
           </div>
           <div class="pitch-box">
-            <h3>Guardian Plus (B2B / Telecom)</h3>
+            <h3>Guardian Plus (planned)</h3>
             <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary); margin: 8px 0;">৳250 / month</div>
             <p>Includes family fraud alerts and telecom carrier VAS bundles (Grameenphone, Robi, Banglalink).</p>
             <ul>
@@ -1433,7 +1443,7 @@ sequenceDiagram
             </p>
             <ul>
               <li><strong>Immediate Purge:</strong> Uploaded media files are automatically unlinked and erased within 30 seconds of processing.</li>
-              <li><strong>No Accounts:</strong> No phone numbers, emails, or personal tracking tokens required.</li>
+              <li><strong>Minimal Accounts:</strong> Only a name, phone number and email; codes and session tokens stored as hashes; delete the account from the app at any time.</li>
               <li><strong>Ephemeral Memory:</strong> Job results are held only in RAM and expire after 15 minutes.</li>
             </ul>
           </div>
@@ -1484,7 +1494,7 @@ sequenceDiagram
       <form id="adminConfigForm" onsubmit="handleSaveConfig(event)">
         <div class="form-group">
           <label>Admin Token</label>
-          <input type="password" class="form-control" id="modalToken" value="{cfg.get('admin_token')}" required />
+          <input type="password" class="form-control" id="modalToken" value="" placeholder="Paste the admin token" required />
         </div>
         <div class="form-group">
           <label>Visibility Override</label>

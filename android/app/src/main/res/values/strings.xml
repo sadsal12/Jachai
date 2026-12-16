@@ -21,7 +21,7 @@
         <item quantity="one">%d fake caught</item>
         <item quantity="other">%d fakes caught</item>
     </plurals>
-    <string name="home_stats_join">%1$s · %2$s</string>
+    <string name="home_stats_join" translatable="false">%1$s · %2$s</string>
     <string name="other_ways">Other ways to check</string>
     <string name="tile_media_title">Photo or video</string>
     <string name="tile_media_sub">Is it real or made by AI?</string>
@@ -38,12 +38,7 @@
     <string name="profile_empty_title">No checks yet</string>
     <string name="profile_empty_body">Your stats will show up here after your first check.</string>
     <string name="btn_first_check">Check something</string>
-    <string name="profile_week">Last 7 days</string>
-    <plurals name="week_cd">
-        <item quantity="one">%d check in the last 7 days</item>
-        <item quantity="other">%d checks in the last 7 days</item>
-    </plurals>
-    <string name="stats_private">Counted on this phone only.</string>
+    <string name="stats_private">Your history is saved on this phone and tied to your account.</string>
 
     <!-- Text tab -->
     <string name="text_title">Check a Text</string>
@@ -72,7 +67,6 @@
     <string name="bubble_step2">Use your phone as usual.</string>
     <string name="bubble_step3">When a post or message feels suspicious, tap the bubble. Jachai checks what\'s on your screen.</string>
     <string name="bubble_close_hint">To close the bubble, press and hold it.</string>
-    <string name="toast_overlay_permission">Allow Jachai to display over other apps, then turn the bubble on again.</string>
     <string name="toast_bubble_started">Bubble is on. Tap it whenever something looks suspicious.</string>
     <string name="toast_bubble_closed">Bubble closed</string>
     <string name="toast_capture_failed">Couldn\'t capture the screen</string>
@@ -82,12 +76,6 @@
     <string name="bubble_stop">Stop</string>
 
     <!-- Profile tab -->
-    <string name="cd_change_photo">Change profile photo</string>
-    <string name="profile_guest">Guest</string>
-    <string name="profile_coming_soon">Accounts are coming soon</string>
-    <string name="toast_accounts_soon">Accounts are coming soon.</string>
-    <string name="profile_activity">Your activity</string>
-    <string name="stat_checks">Checks done</string>
     <string name="stat_fakes">Fakes caught</string>
     <string name="stat_real">Looked real</string>
     <string name="profile_recent">Recent checks</string>
@@ -97,7 +85,7 @@
     <string name="kind_video">Video</string>
     <string name="recent_fake">Likely fake</string>
     <string name="recent_real">Looks real</string>
-    <string name="recent_row_fmt">%1$s · %2$s</string>
+    <string name="recent_row_fmt" translatable="false">%1$s · %2$s</string>
     <string name="recent_just_now">Just now</string>
     <string name="share_card_title">Help your family stay safe</string>
     <string name="share_card_body">Know someone who forwards everything? Share Jachai with them.</string>
@@ -108,6 +96,7 @@
     <string name="settings_title">Settings</string>
     <string name="btn_back">Back</string>
     <string name="set_appearance">Appearance</string>
+    <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="set_language">Language</string>
@@ -115,19 +104,17 @@
     <string name="lang_bn" translatable="false">বাংলা</string>
     <string name="set_text_size">Text size</string>
     <string name="size_small">Small</string>
+    <string name="size_xlarge">Extra large</string>
     <string name="size_medium">Medium</string>
     <string name="size_large">Large</string>
     <string name="size_preview">Aa · This is how text will look.</string>
     <string name="set_alerts">Alerts</string>
     <string name="set_vibrate">Vibrate when AI or fake is detected</string>
     <string name="set_vibrate_sub">Your phone buzzes twice so you don\'t miss it.</string>
-    <string name="set_notifications">Notifications</string>
-    <string name="set_coming_soon">Coming soon</string>
     <string name="section_server">Server</string>
     <string name="status_connected">Connected</string>
     <string name="status_checking">Checking…</string>
     <string name="status_offline">Not connected</string>
-    <string name="server_url_hint" translatable="false">https://your-app.up.railway.app/</string>
     <string name="btn_save_server">Save &amp; test</string>
     <string name="server_checking">Checking server…</string>
     <string name="server_ok">Connected to server (v%1$s)</string>
@@ -140,7 +127,6 @@
     <string name="how_to_body">• Text: paste a message and tap Check.\n\n• Media: choose a photo or video from your gallery.\n\n• Bubble: turn it on, use your phone as usual, and tap the bubble when something looks suspicious.\n\n• From other apps: tap Share and choose Jachai.</string>
     <string name="set_privacy">Privacy policy</string>
     <string name="set_contact">Contact us</string>
-    <string name="set_contact_sub">Email support is coming soon. For now, message the developer on LinkedIn.</string>
     <string name="set_about">About</string>
     <string name="about_fmt">Jachai version %1$s</string>
     <string name="btn_ok">OK</string>
@@ -187,4 +173,293 @@
     <string name="error_cannot_read" translatable="false">শেয়ার করা ফাইলটি খোলা যায়নি।\nCouldn\'t open the shared file.</string>
     <string name="error_nothing_shared" translatable="false">কিছু শেয়ার করা হয়নি।\nNothing was shared.</string>
     <string name="error_expired" translatable="false">যাচাইয়ের মেয়াদ শেষ। আবার শেয়ার করুন।\nThis check expired. Please share again.</string>
+    <!-- Onboarding -->
+    <string name="onb_step">Step %1$d of %2$d</string>
+    <string name="onb1_title">Fake news spreads fastest in family groups</string>
+    <string name="onb1_body">A forwarded message, an edited photo or an AI video can look completely real. Jachai checks it in about 10 seconds, in Bangla and English, before you share it.</string>
+    <string name="onb2_title">Check anything you see</string>
+    <string name="onb2_body">Paste a message, choose a photo or video, or share straight from WhatsApp and Facebook. You get a clear answer (likely fake, looks real or not sure) and the reason why.</string>
+    <string name="onb3_title">Free to start, private by design</string>
+    <string name="onb3_body">5 free checks every day. Try Premium free for 7 days for unlimited checks and the floating bubble. We never sell your data, and you can delete your account at any time.</string>
+    <string name="btn_next">Next</string>
+    <string name="btn_skip">Skip</string>
+    <string name="btn_have_account">I already have an account</string>
+    <string name="btn_create_account">Create account</string>
+
+    <!-- Sign up, log in, codes -->
+    <string name="signup_title">Create your account</string>
+    <string name="signup_body">We\'ll send a code to your phone and your email to confirm they\'re yours.</string>
+    <string name="signup_privacy_note">We use your number and email only to sign you in and send your codes. No adverts, no marketing.</string>
+    <string name="field_name">Your name</string>
+    <string name="field_country">Country</string>
+    <string name="field_phone">Mobile number</string>
+    <string name="field_phone_help">For example 01712 345678</string>
+    <string name="field_email">Email</string>
+    <string name="field_email_help">We\'ll send a code here too</string>
+    <string name="field_identifier">Mobile number or email</string>
+    <string name="field_identifier_help">The one you used when you signed up</string>
+    <string name="field_sms_code">Code from SMS</string>
+    <string name="field_email_code">Code from email</string>
+    <string name="btn_send_codes">Send codes</string>
+    <string name="btn_send_code">Send code</string>
+    <string name="btn_continue">Continue</string>
+    <string name="login_title">Welcome back</string>
+    <string name="login_body">Enter your mobile number or email and we\'ll send you a code.</string>
+    <string name="otp_title">Enter your code</string>
+    <string name="otp_title_delete">Confirm it\'s you</string>
+    <string name="otp_sent_sms">We sent a 6-digit code by SMS to %1$s.</string>
+    <string name="otp_sent_email">We sent a 6-digit code to %1$s.</string>
+    <string name="otp_tip">Codes work for 5 minutes. If the email doesn\'t arrive, look in your spam folder.</string>
+    <string name="btn_verify">Verify</string>
+    <string name="btn_resend">Send a new code</string>
+    <string name="btn_resend_in">Send a new code in %1$d:%2$02d</string>
+    <string name="btn_send_to_email">Didn\'t get the SMS? Send it to my email</string>
+    <string name="btn_delete_confirm">Delete my account</string>
+    <string name="dev_code">Test code: %1$s (tap to fill in)</string>
+    <string name="dev_codes_both">Test codes. SMS: %1$s · Email: %2$s (tap to fill in)</string>
+    <string name="toast_code_sent">New code sent</string>
+    <string name="toast_account_deleted">Your account and history were deleted.</string>
+    <string name="toast_signed_out">You were signed out. Please log in again.</string>
+    <string name="toast_logged_out">You\'re logged out.</string>
+
+    <!-- Errors on forms -->
+    <string name="err_offline">You\'re offline. Connect to the internet and try again.</string>
+    <string name="err_timeout">The connection is slow. Please try again.</string>
+    <string name="err_name">Please enter your name.</string>
+    <string name="err_phone">Please enter a valid mobile number.</string>
+    <string name="err_email">Please enter a valid email address.</string>
+    <string name="err_exists_email">This email already has an account. Log in instead.</string>
+    <string name="err_exists_phone">This number already has an account. Log in instead.</string>
+    <string name="err_no_account">We couldn\'t find an account with that number or email.</string>
+    <plurals name="err_code_wrong">
+        <item quantity="one">That code isn\'t right. %d try left.</item>
+        <item quantity="other">That code isn\'t right. %d tries left.</item>
+    </plurals>
+    <string name="err_code_wrong_plain">That code isn\'t right.</string>
+    <string name="err_code_expired">This code has expired. Ask for a new one.</string>
+    <string name="err_too_many">Too many wrong tries. Ask for a new code.</string>
+    <plurals name="err_wait_minutes">
+        <item quantity="one">Please wait %d minute and try again.</item>
+        <item quantity="other">Please wait %d minutes and try again.</item>
+    </plurals>
+    <plurals name="err_wait_seconds">
+        <item quantity="one">Please wait %d second and try again.</item>
+        <item quantity="other">Please wait %d seconds and try again.</item>
+    </plurals>
+    <string name="err_delivery">We couldn\'t send the code. Check the number or email and try again.</string>
+    <string name="err_signup_unavailable">Sign-up is paused for a moment. Please try again later.</string>
+    <string name="err_trial_used">The free trial has already been used on this account or this phone.</string>
+    <string name="err_already_premium">You already have Premium.</string>
+    <string name="err_payments">Payments aren\'t available right now. You weren\'t charged. Please try again later.</string>
+    <string name="err_session">Please log in again.</string>
+    <string name="err_generic">Something went wrong. Please try again.</string>
+    <string name="err_identifier">Enter your mobile number or email.</string>
+    <string name="err_code_length">Enter the 6-digit code.</string>
+    <string name="err_get_new_code">Tap “Send a new code” to get a fresh one.</string>
+    <string name="err_no_browser">No browser found to open the payment page.</string>
+
+    <!-- Plans and payment -->
+    <string name="plan_title_signup">Choose your plan</string>
+    <string name="plan_sub_signup">Start free, or try everything free for 7 days. You can change later.</string>
+    <string name="plan_sub_signup_no_trial">Start free with 5 checks a day, or go Premium for unlimited checks. You can change later.</string>
+    <string name="plan_title_quota">You\'ve used your free checks</string>
+    <string name="plan_sub_quota">Next free check: %1$s. Or go Premium for unlimited checks now.</string>
+    <string name="plan_sub_quota_plain">Go Premium for unlimited checks, or try again later.</string>
+    <string name="plan_title_bubble">The floating bubble comes with Premium</string>
+    <string name="plan_sub_bubble">Check posts in any app with one tap.</string>
+    <string name="plan_title_insights">See your full history</string>
+    <string name="plan_sub_insights">Monthly and all-time insights come with Premium.</string>
+    <string name="plan_title_renew">Keep your Premium</string>
+    <string name="plan_sub_renew">Renew to keep unlimited checks and the bubble. Your history stays either way.</string>
+    <string name="plan_title_upgrade">Jachai Premium</string>
+    <string name="plan_sub_upgrade">Unlimited checks and the floating bubble, for you or for your parents.</string>
+    <string name="sandbox_badge">Test payment · no real money is taken</string>
+    <string name="premium_includes">Premium includes</string>
+    <string name="feature_unlimited">Unlimited checks, every day</string>
+    <string name="feature_bubble">The floating bubble, to check posts in any app</string>
+    <string name="feature_insights">Your full history with monthly and all-time insights</string>
+    <string name="feature_family">Pay from anywhere, then log in on your parent\'s phone</string>
+    <string name="btn_start_trial">Try Premium free for 7 days</string>
+    <string name="trial_note">No payment needed. When the trial ends you go back to the free plan by itself.</string>
+    <string name="plan_monthly">Monthly</string>
+    <string name="plan_monthly_sub">30 days of Premium</string>
+    <string name="plan_yearly">Yearly</string>
+    <string name="plan_yearly_sub">365 days of Premium</string>
+    <string name="plan_yearly_save">Save ৳%1$s</string>
+    <string name="price_fmt">৳%1$s</string>
+    <string name="cd_plan_monthly">Premium monthly, %1$s taka for 30 days</string>
+    <string name="cd_plan_yearly">Premium yearly, %1$s taka for 365 days</string>
+    <string name="btn_continue_free">Continue free (5 checks a day)</string>
+    <string name="plan_fine_print">Paid through SSLCommerz. Premium doesn\'t renew by itself: when it ends you go back to the free plan and keep your history. On a new phone, just log in and your Premium comes with you.</string>
+    <string name="status_trial_until">Free trial until %1$s</string>
+    <string name="status_premium_until">Premium until %1$s</string>
+    <string name="status_expired_on">Premium ended on %1$s</string>
+    <string name="trial_started">Your free trial is on until %1$s.</string>
+    <string name="pay_success">Payment received. Premium is on until %1$s.</string>
+    <string name="pay_cancelled">Payment cancelled. You weren\'t charged.</string>
+    <string name="pay_failed">The payment didn\'t go through. You weren\'t charged.</string>
+    <string name="pay_pending">We\'re still confirming your payment. This can take a minute; your plan updates as soon as it\'s confirmed.</string>
+    <string name="pay_unknown">We couldn\'t confirm this payment. If money was taken, contact us and we\'ll put it right.</string>
+    <string name="pay_check_offline">You\'re offline, so we couldn\'t confirm the payment yet. Connect and open this screen again.</string>
+    <plurals name="quota_left">
+        <item quantity="one">%1$d of %2$d free checks left today</item>
+        <item quantity="other">%1$d of %2$d free checks left today</item>
+    </plurals>
+    <string name="quota_none">No free checks left. Next free check: %1$s.</string>
+    <string name="quota_trial">Free trial: unlimited checks</string>
+    <string name="quota_unlimited">Premium: unlimited checks</string>
+    <string name="banner_expired">Your Premium ended on %1$s. Renew to keep unlimited checks.</string>
+    <string name="offline_banner">You\'re offline. Checking needs the internet; your history still works.</string>
+    <string name="btn_go_premium">Go Premium</string>
+    <string name="btn_keep_premium">Add more Premium time</string>
+    <string name="btn_renew">Renew Premium</string>
+    <string name="btn_see_premium">See Premium</string>
+
+    <!-- Asking for permissions -->
+    <string name="bubble_status_premium">The bubble comes with Premium. Try it free for 7 days.</string>
+    <string name="toast_bubble_premium_ended">Your Premium has ended, so the bubble was turned off.</string>
+    <string name="why_overlay_title">Let Jachai float over other apps</string>
+    <string name="why_overlay_body">The bubble sits on top of WhatsApp, Facebook and other apps. On the next screen, find Jachai and turn on “Display over other apps”, then come back.</string>
+    <string name="why_capture_title">Jachai looks at your screen only when you tap</string>
+    <string name="why_capture_body">When you tap the bubble, Jachai takes one picture of your screen and checks it. Nothing is recorded in between. Android will ask you to confirm.</string>
+    <string name="why_notify_title">Get a weekly safety summary?</string>
+    <string name="why_notify_body">Once a week we\'ll tell you how many fakes you caught, and we\'ll remind you before your trial or Premium ends. Nothing else.</string>
+    <string name="btn_allow">Allow</string>
+    <string name="btn_not_now">Not now</string>
+    <string name="btn_open_settings">Open settings</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="toast_text_too_short">Please add a bit more text, at least one full sentence.</string>
+
+    <!-- Profile and insights -->
+    <string name="greeting_name">%1$s, %2$s</string>
+    <string name="profile_no_name">Jachai user</string>
+    <string name="section_account">Account</string>
+    <string name="plan_name_trial">Free trial</string>
+    <string name="plan_name_premium">Premium</string>
+    <string name="plan_name_free">Free plan</string>
+    <string name="plan_free_detail">5 free checks every 24 hours</string>
+    <string name="insights_title">Insights</string>
+    <string name="range_week">This week</string>
+    <string name="range_month">This month</string>
+    <string name="range_all">All time</string>
+    <string name="insights_locked_title">Monthly and all-time insights</string>
+    <string name="insights_locked_body">See how many fakes you\'ve caught over time with Premium.</string>
+    <string name="stat_checks_week">Checks this week</string>
+    <string name="stat_checks_month">Checks this month</string>
+    <string name="stat_checks_all">Checks in total</string>
+    <string name="stat_unsure">Not sure</string>
+    <string name="kind_breakdown">Text %1$d · Photo %2$d · Video %3$d</string>
+    <string name="chart_week">Checks per day</string>
+    <string name="chart_month">Checks per week</string>
+    <string name="chart_all">Checks per month</string>
+    <string name="recent_unsure">Not sure</string>
+    <string name="btn_clear_history">Clear history</string>
+    <string name="btn_logout">Log out</string>
+    <string name="btn_delete_account">Delete account</string>
+    <string name="btn_delete_continue">Continue</string>
+    <string name="clear_history_title">Clear your history?</string>
+    <string name="clear_history_body">This removes your saved checks and insights from this phone. Your plan doesn\'t change.</string>
+    <string name="logout_title">Log out?</string>
+    <string name="logout_body">Your history stays saved for when you log back in, and Premium stays with your account.</string>
+    <string name="delete_title">Delete your account?</string>
+    <string name="delete_body">This permanently deletes your name, number, email and check history. Any Premium time left is lost. We\'ll send you a code to confirm it\'s you.</string>
+
+    <!-- Notifications -->
+    <string name="channel_summary">Weekly safety summary</string>
+    <string name="channel_plan">Plan reminders</string>
+    <string name="summary_title">Your week with Jachai</string>
+    <plurals name="summary_checked">
+        <item quantity="one">You checked %d thing this week.</item>
+        <item quantity="other">You checked %d things this week.</item>
+    </plurals>
+    <plurals name="summary_fake_count">
+        <item quantity="one">%d was likely fake.</item>
+        <item quantity="other">%d were likely fake.</item>
+    </plurals>
+    <string name="summary_no_fakes">%1$s No fakes this time.</string>
+    <string name="summary_fakes">%1$s %2$s Thank you for not forwarding them.</string>
+    <string name="plan_trial_soon_title">Your free trial ends soon</string>
+    <string name="plan_soon_title">Your Premium ends soon</string>
+    <string name="plan_trial_ended_title">Your free trial has ended</string>
+    <string name="plan_ended_title">Your Premium has ended</string>
+    <string name="plan_soon_text">It ends on %1$s. Renew to keep unlimited checks and the bubble.</string>
+    <string name="plan_ended_text">You\'re back on the free plan with 5 checks a day. Your history is safe. Tap to renew.</string>
+
+    <!-- Settings -->
+    <string name="set_read_aloud">Read results aloud</string>
+    <string name="set_read_aloud_sub">Jachai reads the result out when a check finishes.</string>
+    <string name="set_notify_weekly">Weekly safety summary</string>
+    <string name="set_notify_weekly_sub">Sunday evening: your checks and fakes caught this week.</string>
+    <string name="set_notify_plan">Plan reminders</string>
+    <string name="set_notify_plan_sub">Two days before your trial or Premium ends.</string>
+    <string name="set_notify_blocked">Notifications are turned off for Jachai in your phone\'s settings.</string>
+    <string name="notify_blocked_title">Notifications are turned off</string>
+    <string name="notify_blocked_body">Your phone is blocking notifications from Jachai. Open settings, turn notifications on, then come back.</string>
+    <string name="set_privacy_sub">What we store, and how to delete it</string>
+    <string name="contact_subject">Jachai %1$s: help</string>
+    <string name="toast_no_email_app">No email app found. Write to us at %1$s</string>
+
+    <!-- Verdict screen extras -->
+    <string name="cd_verdict_fake">Result: likely fake</string>
+    <string name="cd_verdict_real">Result: looks real</string>
+    <string name="cd_verdict_unsure">Result: not sure</string>
+    <string name="cd_verdict_error">Couldn\'t check this</string>
+    <string name="saved_on">Checked on %1$s</string>
+    <string name="btn_read_aloud" translatable="false">Read aloud · পড়ে শোনান</string>
+    <string name="btn_go_premium_both" translatable="false">Go Premium · প্রিমিয়াম নিন</string>
+    <string name="btn_sign_in_both" translatable="false">Log in · লগ ইন</string>
+    <string name="share_card_footer" translatable="false">Jachai দিয়ে যাচাই করা · Checked with Jachai</string>
+    <string name="quota_title_bn" translatable="false">আজকের ফ্রি যাচাই শেষ</string>
+    <string name="quota_title_en" translatable="false">Free checks used up</string>
+    <string name="error_signed_out" translatable="false">আপনি সাইন আউট হয়ে গেছেন। আবার লগ ইন করুন।\nYou\'ve been signed out. Please log in again.</string>
+    <string name="error_quota" translatable="false">আপনার ফ্রি যাচাই শেষ। প্রিমিয়াম নিন বা পরে আবার চেষ্টা করুন।\nYou\'ve used your free checks. Go Premium or try again later.</string>
+    <string name="error_quota_at" translatable="false">আপনার ফ্রি যাচাই শেষ। পরের ফ্রি যাচাই: %1$s।\nYou\'ve used your free checks. Next free check: %2$s.</string>
+    <string name="error_rate_limited" translatable="false">অনেক বেশি অনুরোধ। একটু পরে আবার চেষ্টা করুন।\nToo many requests. Please wait a moment and try again.</string>
+    <string name="error_bad_input" translatable="false">এটি যাচাই করা যায়নি। আরেকটু লেখা দিয়ে আবার চেষ্টা করুন।\nThis couldn\'t be checked. Add a bit more text and try again.</string>
+    <string name="error_saved_missing" translatable="false">এই যাচাইটি আর সংরক্ষিত নেই।\nThis check is no longer saved.</string>
+
+    <!-- Countries for sign-up (Bangladesh first, then where most of the diaspora lives) -->
+    <string-array name="country_names">
+        <item>🇧🇩 Bangladesh (+880)</item>
+        <item>🇬🇧 United Kingdom (+44)</item>
+        <item>🇺🇸 United States (+1)</item>
+        <item>🇨🇦 Canada (+1)</item>
+        <item>🇸🇦 Saudi Arabia (+966)</item>
+        <item>🇦🇪 United Arab Emirates (+971)</item>
+        <item>🇶🇦 Qatar (+974)</item>
+        <item>🇰🇼 Kuwait (+965)</item>
+        <item>🇴🇲 Oman (+968)</item>
+        <item>🇲🇾 Malaysia (+60)</item>
+        <item>🇸🇬 Singapore (+65)</item>
+        <item>🇮🇹 Italy (+39)</item>
+        <item>🇦🇺 Australia (+61)</item>
+        <item>🇮🇳 India (+91)</item>
+    </string-array>
+    <string-array name="country_codes" translatable="false">
+        <item>880</item>
+        <item>44</item>
+        <item>1</item>
+        <item>1</item>
+        <item>966</item>
+        <item>971</item>
+        <item>974</item>
+        <item>965</item>
+        <item>968</item>
+        <item>60</item>
+        <item>65</item>
+        <item>39</item>
+        <item>61</item>
+        <item>91</item>
+    </string-array>
+
+    <string name="privacy_body"><![CDATA[
+<p><b>Who we are.</b> Jachai helps you check whether messages, photos and videos are fake or made by AI before you forward them.</p>
+<p><b>What we store about you.</b> Your name, mobile number and email, so you can sign in and so we can send your codes. Your plan and when it ends. For each check: the time it happened, so we can count your free checks. Payments: the plan, the amount and the SSLCommerz reference. We never see or store your card or mobile-banking details.</p>
+<p><b>What you send to check.</b> Text, photos and videos you check are sent to our server, analysed, and deleted. They are not kept, sold or used for advertising. Your history of results is stored on your phone, not on our server.</p>
+<p><b>Your phone.</b> We use your phone’s device ID only to make sure the free trial is used once per phone.</p>
+<p><b>Who we share with.</b> The SMS and email services that deliver your codes, and SSLCommerz when you pay. Nobody else.</p>
+<p><b>Notifications.</b> Only the weekly summary and plan reminders, and you can turn each off in Settings.</p>
+<p><b>Deleting your data.</b> Go to Profile, then Delete account. We delete your name, number, email and check counts straight away. Payment records are kept for our accounts, with your name removed.</p>
+<p><b>Questions.</b> Use Contact us in Settings.</p>
+]]></string>
 </resources>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Screen captures from the floating bubble, handed to VerdictActivity as a content:// Uri. -->
+<!-- Screen captures from the floating bubble (to VerdictActivity) and verdict cards (shared to other apps). -->
 <paths>
     <cache-path name="captures" path="captures/" />
+    <cache-path name="cards" path="cards/" />
 </paths>

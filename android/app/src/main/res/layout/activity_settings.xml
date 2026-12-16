@@ -48,6 +48,14 @@
             app:singleSelection="true">
 
             <com.google.android.material.button.MaterialButton
+                android:id="@+id/theme_system"
+                style="@style/Button.Segment"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/theme_system" />
+
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/theme_light"
                 style="@style/Button.Segment"
                 android:layout_width="0dp"
@@ -106,6 +114,7 @@
             android:id="@+id/size_group"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:baselineAligned="false"
             app:selectionRequired="true"
             app:singleSelection="true">
 
@@ -113,16 +122,16 @@
                 android:id="@+id/size_small"
                 style="@style/Button.Segment"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:text="@string/size_small"
-                android:textSize="15sp" />
+                android:textSize="16sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/size_medium"
                 style="@style/Button.Segment"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:text="@string/size_medium" />
 
@@ -130,10 +139,19 @@
                 android:id="@+id/size_large"
                 style="@style/Button.Segment"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:text="@string/size_large"
-                android:textSize="20sp" />
+                android:textSize="19sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/size_xlarge"
+                style="@style/Button.Segment"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="@string/size_xlarge"
+                android:textSize="22sp" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
 
         <TextView
@@ -213,28 +231,127 @@
                         style="@style/Text.Body"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/set_notifications"
+                        android:labelFor="@id/switch_read_aloud"
+                        android:text="@string/set_read_aloud"
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/switch_read_aloud_sub"
                         style="@style/Text.Muted"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="@string/set_coming_soon" />
+                        android:text="@string/set_read_aloud_sub" />
                 </LinearLayout>
 
                 <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switch_read_aloud"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
-                    android:contentDescription="@string/set_notifications"
-                    android:enabled="false"
+                    android:contentDescription="@string/set_read_aloud"
+                    android:minHeight="56dp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                android:background="@color/outline" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Text.Body"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:labelFor="@id/switch_weekly"
+                        android:text="@string/set_notify_weekly"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/switch_weekly_sub"
+                        style="@style/Text.Muted"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/set_notify_weekly_sub" />
+                </LinearLayout>
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switch_weekly"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:contentDescription="@string/set_notify_weekly"
+                    android:minHeight="56dp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                android:background="@color/outline" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Text.Body"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:labelFor="@id/switch_plan"
+                        android:text="@string/set_notify_plan"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/switch_plan_sub"
+                        style="@style/Text.Muted"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/set_notify_plan_sub" />
+                </LinearLayout>
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switch_plan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:contentDescription="@string/set_notify_plan"
                     android:minHeight="56dp" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Server, with a live connection light -->
+        <!-- Server address: debug builds only (release always uses the built-in server) -->
+        <LinearLayout
+            android:id="@+id/server_section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -290,7 +407,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_field"
-                android:hint="@string/server_url_hint"
+                android:hint="https://"
                 android:importantForAutofill="no"
                 android:inputType="textUri"
                 android:minHeight="56dp"
@@ -314,6 +431,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp" />
+        </LinearLayout>
+
         </LinearLayout>
 
         <!-- Help & info -->

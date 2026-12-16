@@ -35,12 +35,7 @@
     <string name="profile_empty_title">এখনো কোনো যাচাই নেই</string>
     <string name="profile_empty_body">প্রথম যাচাইয়ের পর আপনার পরিসংখ্যান এখানে দেখা যাবে।</string>
     <string name="btn_first_check">কিছু যাচাই করুন</string>
-    <string name="profile_week">গত ৭ দিন</string>
-    <plurals name="week_cd">
-        <item quantity="one">গত ৭ দিনে %dটি যাচাই</item>
-        <item quantity="other">গত ৭ দিনে %dটি যাচাই</item>
-    </plurals>
-    <string name="stats_private">শুধু এই ফোনেই গোনা হয়।</string>
+    <string name="stats_private">আপনার ইতিহাস এই ফোনে, আপনার অ্যাকাউন্টের সাথে সংরক্ষিত থাকে।</string>
 
     <string name="text_title">লেখা যাচাই করুন</string>
     <string name="claim_hint">এখানে মেসেজটি পেস্ট করুন বা লিখুন…</string>
@@ -66,7 +61,6 @@
     <string name="bubble_step2">স্বাভাবিকভাবে ফোন ব্যবহার করুন।</string>
     <string name="bubble_step3">কোনো পোস্ট বা মেসেজ সন্দেহজনক মনে হলে বাবলে ট্যাপ করুন। Jachai স্ক্রিনে যা আছে তা যাচাই করবে।</string>
     <string name="bubble_close_hint">বাবল বন্ধ করতে সেটি চেপে ধরে রাখুন।</string>
-    <string name="toast_overlay_permission">Jachai-কে অন্য অ্যাপের উপরে দেখানোর অনুমতি দিন, তারপর আবার বাবল চালু করুন।</string>
     <string name="toast_bubble_started">বাবল চালু হয়েছে। কিছু সন্দেহজনক মনে হলে বাবলে ট্যাপ করুন।</string>
     <string name="toast_bubble_closed">বাবল বন্ধ হয়েছে</string>
     <string name="toast_capture_failed">স্ক্রিন ক্যাপচার করা যায়নি</string>
@@ -74,13 +68,6 @@
     <string name="bubble_notification_title">Jachai বাবল চালু আছে</string>
     <string name="bubble_notification_text">স্ক্রিনে যা আছে যাচাই করতে বাবলে ট্যাপ করুন</string>
     <string name="bubble_stop">বন্ধ করুন</string>
-
-    <string name="cd_change_photo">প্রোফাইল ছবি বদলান</string>
-    <string name="profile_guest">অতিথি</string>
-    <string name="profile_coming_soon">অ্যাকাউন্ট শীঘ্রই আসছে</string>
-    <string name="toast_accounts_soon">অ্যাকাউন্ট শীঘ্রই আসছে।</string>
-    <string name="profile_activity">আপনার কার্যক্রম</string>
-    <string name="stat_checks">মোট যাচাই</string>
     <string name="stat_fakes">ভুয়া ধরা পড়েছে</string>
     <string name="stat_real">আসল মনে হয়েছে</string>
     <string name="profile_recent">সাম্প্রতিক যাচাই</string>
@@ -99,19 +86,19 @@
     <string name="settings_title">সেটিংস</string>
     <string name="btn_back">ফিরে যান</string>
     <string name="set_appearance">চেহারা</string>
+    <string name="theme_system">ফোনের মতো</string>
     <string name="theme_light">হালকা</string>
     <string name="theme_dark">গাঢ়</string>
     <string name="set_language">ভাষা</string>
     <string name="set_text_size">লেখার আকার</string>
     <string name="size_small">ছোট</string>
+    <string name="size_xlarge">খুব বড়</string>
     <string name="size_medium">মাঝারি</string>
     <string name="size_large">বড়</string>
     <string name="size_preview">অআ · লেখা এমন দেখাবে।</string>
     <string name="set_alerts">সতর্কতা</string>
     <string name="set_vibrate">এআই বা ভুয়া ধরা পড়লে ভাইব্রেট করুন</string>
     <string name="set_vibrate_sub">ফোন দুবার কাঁপবে, যাতে আপনি খেয়াল করেন।</string>
-    <string name="set_notifications">নোটিফিকেশন</string>
-    <string name="set_coming_soon">শীঘ্রই আসছে</string>
     <string name="section_server">সার্ভার</string>
     <string name="status_connected">সংযুক্ত</string>
     <string name="status_checking">দেখা হচ্ছে…</string>
@@ -128,9 +115,259 @@
     <string name="how_to_body">• লেখা: মেসেজ পেস্ট করে যাচাই করুন চাপুন।\n\n• মিডিয়া: গ্যালারি থেকে ছবি বা ভিডিও বেছে নিন।\n\n• বাবল: চালু করুন, স্বাভাবিকভাবে ফোন ব্যবহার করুন, সন্দেহ হলে বাবলে ট্যাপ করুন।\n\n• অন্য অ্যাপ থেকে: শেয়ার চেপে Jachai বেছে নিন।</string>
     <string name="set_privacy">গোপনীয়তা নীতি</string>
     <string name="set_contact">যোগাযোগ</string>
-    <string name="set_contact_sub">ইমেইল সাপোর্ট শীঘ্রই আসছে। আপাতত লিংকডইনে ডেভেলপারকে মেসেজ করুন।</string>
     <string name="set_about">সম্পর্কে</string>
     <string name="about_fmt">Jachai সংস্করণ %1$s</string>
     <string name="btn_ok">ঠিক আছে</string>
     <string name="share_result_chooser">ফলাফল শেয়ার করুন</string>
+    <string name="onb_step">ধাপ %1$d / %2$d</string>
+    <string name="onb1_title">ভুয়া খবর সবচেয়ে দ্রুত ছড়ায় পরিবারের গ্রুপে</string>
+    <string name="onb1_body">ফরোয়ার্ড করা মেসেজ, এডিট করা ছবি বা এআই ভিডিও একদম আসল মনে হতে পারে। শেয়ার করার আগে Jachai মাত্র ১০ সেকেন্ডের মতো সময়ে বাংলা ও ইংরেজিতে তা যাচাই করে।</string>
+    <string name="onb2_title">যা দেখেন, তা-ই যাচাই করুন</string>
+    <string name="onb2_body">মেসেজ পেস্ট করুন, ছবি বা ভিডিও বেছে নিন, অথবা হোয়াটসঅ্যাপ ও ফেসবুক থেকে সরাসরি শেয়ার করুন। পরিষ্কার উত্তর পাবেন (সম্ভবত ভুয়া, আসল মনে হচ্ছে, বা নিশ্চিত নয়) আর তার কারণও।</string>
+    <string name="onb3_title">শুরু করুন বিনামূল্যে, তথ্য থাকে নিরাপদ</string>
+    <string name="onb3_body">প্রতিদিন ৫টি ফ্রি যাচাই। সীমাহীন যাচাই আর ভাসমান বাবলের জন্য ৭ দিন ফ্রিতে প্রিমিয়াম চালিয়ে দেখুন। আমরা কখনো আপনার তথ্য বিক্রি করি না, আর যেকোনো সময় অ্যাকাউন্ট মুছে ফেলতে পারেন।</string>
+    <string name="btn_next">পরবর্তী</string>
+    <string name="btn_skip">বাদ দিন</string>
+    <string name="btn_have_account">আমার আগে থেকেই অ্যাকাউন্ট আছে</string>
+    <string name="btn_create_account">অ্যাকাউন্ট খুলুন</string>
+
+    <string name="signup_title">আপনার অ্যাকাউন্ট খুলুন</string>
+    <string name="signup_body">নম্বর আর ইমেইল আপনার কি না, নিশ্চিত হতে আমরা দুটোতেই একটি কোড পাঠাব।</string>
+    <string name="signup_privacy_note">আপনার নম্বর ও ইমেইল শুধু লগ ইন আর কোড পাঠানোর কাজে ব্যবহার হয়। কোনো বিজ্ঞাপন বা মার্কেটিং নয়।</string>
+    <string name="field_name">আপনার নাম</string>
+    <string name="field_country">দেশ</string>
+    <string name="field_phone">মোবাইল নম্বর</string>
+    <string name="field_phone_help">যেমন ০১৭১২ ৩৪৫৬৭৮</string>
+    <string name="field_email">ইমেইল</string>
+    <string name="field_email_help">এখানেও একটি কোড যাবে</string>
+    <string name="field_identifier">মোবাইল নম্বর বা ইমেইল</string>
+    <string name="field_identifier_help">অ্যাকাউন্ট খোলার সময় যেটি দিয়েছিলেন</string>
+    <string name="field_sms_code">এসএমএসের কোড</string>
+    <string name="field_email_code">ইমেইলের কোড</string>
+    <string name="btn_send_codes">কোড পাঠান</string>
+    <string name="btn_send_code">কোড পাঠান</string>
+    <string name="btn_continue">এগিয়ে যান</string>
+    <string name="login_title">আবার স্বাগতম</string>
+    <string name="login_body">মোবাইল নম্বর বা ইমেইল দিন, আমরা একটি কোড পাঠাব।</string>
+    <string name="otp_title">কোডটি লিখুন</string>
+    <string name="otp_title_delete">নিশ্চিত করুন যে এটি আপনি</string>
+    <string name="otp_sent_sms">%1$s নম্বরে এসএমএসে ৬ সংখ্যার একটি কোড পাঠানো হয়েছে।</string>
+    <string name="otp_sent_email">%1$s ঠিকানায় ৬ সংখ্যার একটি কোড পাঠানো হয়েছে।</string>
+    <string name="otp_tip">কোড ৫ মিনিট কাজ করে। ইমেইল না এলে স্প্যাম ফোল্ডার দেখুন।</string>
+    <string name="btn_verify">যাচাই করুন</string>
+    <string name="btn_resend">নতুন কোড পাঠান</string>
+    <string name="btn_resend_in">%1$d:%2$02d পরে নতুন কোড পাঠানো যাবে</string>
+    <string name="btn_send_to_email">এসএমএস আসেনি? ইমেইলে পাঠান</string>
+    <string name="btn_delete_confirm">আমার অ্যাকাউন্ট মুছে ফেলুন</string>
+    <string name="dev_code">পরীক্ষার কোড: %1$s (বসাতে ট্যাপ করুন)</string>
+    <string name="dev_codes_both">পরীক্ষার কোড। এসএমএস: %1$s · ইমেইল: %2$s (বসাতে ট্যাপ করুন)</string>
+    <string name="toast_code_sent">নতুন কোড পাঠানো হয়েছে</string>
+    <string name="toast_account_deleted">আপনার অ্যাকাউন্ট ও ইতিহাস মুছে ফেলা হয়েছে।</string>
+    <string name="toast_signed_out">আপনি সাইন আউট হয়ে গেছেন। আবার লগ ইন করুন।</string>
+    <string name="toast_logged_out">আপনি লগ আউট করেছেন।</string>
+
+    <string name="err_offline">ইন্টারনেট সংযোগ নেই। সংযোগ দিয়ে আবার চেষ্টা করুন।</string>
+    <string name="err_timeout">সংযোগ ধীর। আবার চেষ্টা করুন।</string>
+    <string name="err_name">আপনার নাম লিখুন।</string>
+    <string name="err_phone">সঠিক মোবাইল নম্বর দিন।</string>
+    <string name="err_email">সঠিক ইমেইল ঠিকানা দিন।</string>
+    <string name="err_exists_email">এই ইমেইলে আগে থেকেই অ্যাকাউন্ট আছে। লগ ইন করুন।</string>
+    <string name="err_exists_phone">এই নম্বরে আগে থেকেই অ্যাকাউন্ট আছে। লগ ইন করুন।</string>
+    <string name="err_no_account">এই নম্বর বা ইমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি।</string>
+    <plurals name="err_code_wrong">
+        <item quantity="one">কোডটি সঠিক নয়। আর %dবার চেষ্টা করা যাবে।</item>
+        <item quantity="other">কোডটি সঠিক নয়। আর %dবার চেষ্টা করা যাবে।</item>
+    </plurals>
+    <string name="err_code_wrong_plain">কোডটি সঠিক নয়।</string>
+    <string name="err_code_expired">কোডের মেয়াদ শেষ। নতুন কোড নিন।</string>
+    <string name="err_too_many">অনেকবার ভুল হয়েছে। নতুন কোড নিন।</string>
+    <plurals name="err_wait_minutes">
+        <item quantity="one">%d মিনিট অপেক্ষা করে আবার চেষ্টা করুন।</item>
+        <item quantity="other">%d মিনিট অপেক্ষা করে আবার চেষ্টা করুন।</item>
+    </plurals>
+    <plurals name="err_wait_seconds">
+        <item quantity="one">%d সেকেন্ড অপেক্ষা করে আবার চেষ্টা করুন।</item>
+        <item quantity="other">%d সেকেন্ড অপেক্ষা করে আবার চেষ্টা করুন।</item>
+    </plurals>
+    <string name="err_delivery">কোড পাঠানো যায়নি। নম্বর বা ইমেইল দেখে আবার চেষ্টা করুন।</string>
+    <string name="err_signup_unavailable">অ্যাকাউন্ট খোলা কিছুক্ষণের জন্য বন্ধ আছে। পরে আবার চেষ্টা করুন।</string>
+    <string name="err_trial_used">এই অ্যাকাউন্ট বা এই ফোনে ফ্রি ট্রায়াল আগেই নেওয়া হয়েছে।</string>
+    <string name="err_already_premium">আপনার প্রিমিয়াম আগে থেকেই চালু আছে।</string>
+    <string name="err_payments">এখন পেমেন্ট করা যাচ্ছে না। কোনো টাকা কাটা হয়নি। পরে আবার চেষ্টা করুন।</string>
+    <string name="err_session">আবার লগ ইন করুন।</string>
+    <string name="err_generic">কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।</string>
+    <string name="err_identifier">মোবাইল নম্বর বা ইমেইল লিখুন।</string>
+    <string name="err_code_length">৬ সংখ্যার কোডটি লিখুন।</string>
+    <string name="err_get_new_code">নতুন কোড পেতে “নতুন কোড পাঠান” চাপুন।</string>
+    <string name="err_no_browser">পেমেন্ট পেজ খোলার মতো কোনো ব্রাউজার পাওয়া যায়নি।</string>
+
+    <string name="plan_title_signup">আপনার প্ল্যান বেছে নিন</string>
+    <string name="plan_sub_signup">বিনামূল্যে শুরু করুন, অথবা ৭ দিন সবকিছু ফ্রিতে চালিয়ে দেখুন। পরে বদলাতে পারবেন।</string>
+    <string name="plan_sub_signup_no_trial">দিনে ৫টি যাচাই দিয়ে বিনামূল্যে শুরু করুন, অথবা সীমাহীন যাচাইয়ের জন্য প্রিমিয়াম নিন। পরে বদলাতে পারবেন।</string>
+    <string name="plan_title_quota">আপনার ফ্রি যাচাই শেষ</string>
+    <string name="plan_sub_quota">পরের ফ্রি যাচাই: %1$s। অথবা এখনই সীমাহীন যাচাইয়ের জন্য প্রিমিয়াম নিন।</string>
+    <string name="plan_sub_quota_plain">সীমাহীন যাচাইয়ের জন্য প্রিমিয়াম নিন, অথবা পরে আবার চেষ্টা করুন।</string>
+    <string name="plan_title_bubble">ভাসমান বাবল প্রিমিয়ামের সাথে আসে</string>
+    <string name="plan_sub_bubble">এক ট্যাপে যেকোনো অ্যাপের পোস্ট যাচাই করুন।</string>
+    <string name="plan_title_insights">পুরো ইতিহাস দেখুন</string>
+    <string name="plan_sub_insights">মাসিক ও সর্বমোট হিসাব প্রিমিয়ামের সাথে পাওয়া যায়।</string>
+    <string name="plan_title_renew">প্রিমিয়াম চালু রাখুন</string>
+    <string name="plan_sub_renew">সীমাহীন যাচাই আর বাবল রাখতে নবায়ন করুন। আপনার ইতিহাস যেভাবেই হোক থেকে যাবে।</string>
+    <string name="plan_title_upgrade">Jachai প্রিমিয়াম</string>
+    <string name="plan_sub_upgrade">সীমাহীন যাচাই আর ভাসমান বাবল, আপনার বা আপনার মা-বাবার জন্য।</string>
+    <string name="sandbox_badge">পরীক্ষামূলক পেমেন্ট · কোনো আসল টাকা কাটা হবে না</string>
+    <string name="premium_includes">প্রিমিয়ামে যা পাবেন</string>
+    <string name="feature_unlimited">প্রতিদিন সীমাহীন যাচাই</string>
+    <string name="feature_bubble">যেকোনো অ্যাপে পোস্ট যাচাইয়ের ভাসমান বাবল</string>
+    <string name="feature_insights">মাসিক ও সর্বমোট হিসাবসহ পুরো ইতিহাস</string>
+    <string name="feature_family">যেকোনো দেশ থেকে পেমেন্ট করে মা-বাবার ফোনে লগ ইন করুন</string>
+    <string name="btn_start_trial">৭ দিন ফ্রিতে প্রিমিয়াম চালিয়ে দেখুন</string>
+    <string name="trial_note">কোনো পেমেন্ট লাগবে না। ট্রায়াল শেষে নিজে থেকেই ফ্রি প্ল্যানে ফিরে যাবেন।</string>
+    <string name="plan_monthly">মাসিক</string>
+    <string name="plan_monthly_sub">৩০ দিনের প্রিমিয়াম</string>
+    <string name="plan_yearly">বার্ষিক</string>
+    <string name="plan_yearly_sub">৩৬৫ দিনের প্রিমিয়াম</string>
+    <string name="plan_yearly_save">৳%1$s সাশ্রয়</string>
+    <string name="price_fmt">৳%1$s</string>
+    <string name="cd_plan_monthly">মাসিক প্রিমিয়াম, ৩০ দিনের জন্য %1$s টাকা</string>
+    <string name="cd_plan_yearly">বার্ষিক প্রিমিয়াম, ৩৬৫ দিনের জন্য %1$s টাকা</string>
+    <string name="btn_continue_free">ফ্রিতে চালিয়ে যান (দিনে ৫টি যাচাই)</string>
+    <string name="plan_fine_print">পেমেন্ট হয় SSLCommerz-এর মাধ্যমে। প্রিমিয়াম নিজে থেকে নবায়ন হয় না: মেয়াদ শেষে ফ্রি প্ল্যানে ফিরবেন, ইতিহাস থেকে যাবে। নতুন ফোনে শুধু লগ ইন করলেই প্রিমিয়াম চলে আসবে।</string>
+    <string name="status_trial_until">ফ্রি ট্রায়াল %1$s পর্যন্ত</string>
+    <string name="status_premium_until">প্রিমিয়াম %1$s পর্যন্ত</string>
+    <string name="status_expired_on">প্রিমিয়ামের মেয়াদ শেষ হয়েছে %1$s</string>
+    <string name="trial_started">আপনার ফ্রি ট্রায়াল %1$s পর্যন্ত চালু।</string>
+    <string name="pay_success">পেমেন্ট পাওয়া গেছে। প্রিমিয়াম %1$s পর্যন্ত চালু।</string>
+    <string name="pay_cancelled">পেমেন্ট বাতিল হয়েছে। কোনো টাকা কাটা হয়নি।</string>
+    <string name="pay_failed">পেমেন্ট সম্পন্ন হয়নি। কোনো টাকা কাটা হয়নি।</string>
+    <string name="pay_pending">পেমেন্ট এখনো নিশ্চিত করা হচ্ছে। এক মিনিটের মতো লাগতে পারে; নিশ্চিত হলেই প্ল্যান আপডেট হবে।</string>
+    <string name="pay_unknown">এই পেমেন্ট নিশ্চিত করা যায়নি। টাকা কেটে থাকলে আমাদের সাথে যোগাযোগ করুন, আমরা ঠিক করে দেব।</string>
+    <string name="pay_check_offline">ইন্টারনেট নেই, তাই পেমেন্ট এখনো নিশ্চিত করা যায়নি। সংযোগ দিয়ে এই পাতাটি আবার খুলুন।</string>
+    <plurals name="quota_left">
+        <item quantity="one">আজ %2$dটির মধ্যে %1$dটি ফ্রি যাচাই বাকি</item>
+        <item quantity="other">আজ %2$dটির মধ্যে %1$dটি ফ্রি যাচাই বাকি</item>
+    </plurals>
+    <string name="quota_none">ফ্রি যাচাই শেষ। পরের ফ্রি যাচাই: %1$s।</string>
+    <string name="quota_trial">ফ্রি ট্রায়াল: সীমাহীন যাচাই</string>
+    <string name="quota_unlimited">প্রিমিয়াম: সীমাহীন যাচাই</string>
+    <string name="banner_expired">আপনার প্রিমিয়ামের মেয়াদ %1$s শেষ হয়েছে। সীমাহীন যাচাই রাখতে নবায়ন করুন।</string>
+    <string name="offline_banner">ইন্টারনেট নেই। যাচাই করতে ইন্টারনেট লাগে; ইতিহাস দেখা যাবে।</string>
+    <string name="btn_go_premium">প্রিমিয়াম নিন</string>
+    <string name="btn_keep_premium">প্রিমিয়ামের মেয়াদ বাড়ান</string>
+    <string name="btn_renew">প্রিমিয়াম নবায়ন করুন</string>
+    <string name="btn_see_premium">প্রিমিয়াম দেখুন</string>
+
+    <string name="bubble_status_premium">বাবল প্রিমিয়ামের সাথে আসে। ৭ দিন ফ্রিতে চালিয়ে দেখুন।</string>
+    <string name="toast_bubble_premium_ended">প্রিমিয়ামের মেয়াদ শেষ, তাই বাবল বন্ধ করা হয়েছে।</string>
+    <string name="why_overlay_title">Jachai-কে অন্য অ্যাপের উপরে ভাসতে দিন</string>
+    <string name="why_overlay_body">বাবলটি হোয়াটসঅ্যাপ, ফেসবুকসহ অন্য অ্যাপের উপরে থাকে। পরের পাতায় Jachai খুঁজে “অন্য অ্যাপের উপরে দেখান” চালু করুন, তারপর ফিরে আসুন।</string>
+    <string name="why_capture_title">আপনি ট্যাপ করলেই শুধু Jachai স্ক্রিন দেখে</string>
+    <string name="why_capture_body">বাবলে ট্যাপ করলে Jachai স্ক্রিনের একটি ছবি নিয়ে যাচাই করে। এর মাঝে কিছুই রেকর্ড হয় না। অ্যান্ড্রয়েড আপনার অনুমতি চাইবে।</string>
+    <string name="why_notify_title">সাপ্তাহিক নিরাপত্তা সারাংশ পেতে চান?</string>
+    <string name="why_notify_body">সপ্তাহে একবার জানাব কতগুলো ভুয়া ধরেছেন, আর ট্রায়াল বা প্রিমিয়াম শেষ হওয়ার আগে মনে করিয়ে দেব। এর বেশি কিছু নয়।</string>
+    <string name="btn_allow">অনুমতি দিন</string>
+    <string name="btn_not_now">এখন নয়</string>
+    <string name="btn_open_settings">সেটিংস খুলুন</string>
+    <string name="btn_cancel">বাতিল</string>
+    <string name="toast_text_too_short">আরেকটু লেখা দিন, অন্তত একটি পুরো বাক্য।</string>
+
+    <string name="greeting_name">%1$s, %2$s</string>
+    <string name="profile_no_name">Jachai ব্যবহারকারী</string>
+    <string name="section_account">অ্যাকাউন্ট</string>
+    <string name="plan_name_trial">ফ্রি ট্রায়াল</string>
+    <string name="plan_name_premium">প্রিমিয়াম</string>
+    <string name="plan_name_free">ফ্রি প্ল্যান</string>
+    <string name="plan_free_detail">প্রতি ২৪ ঘণ্টায় ৫টি ফ্রি যাচাই</string>
+    <string name="insights_title">পরিসংখ্যান</string>
+    <string name="range_week">এই সপ্তাহ</string>
+    <string name="range_month">এই মাস</string>
+    <string name="range_all">সব সময়</string>
+    <string name="insights_locked_title">মাসিক ও সর্বমোট হিসাব</string>
+    <string name="insights_locked_body">প্রিমিয়ামে দেখুন সময়ের সাথে কতগুলো ভুয়া ধরেছেন।</string>
+    <string name="stat_checks_week">এই সপ্তাহের যাচাই</string>
+    <string name="stat_checks_month">এই মাসের যাচাই</string>
+    <string name="stat_checks_all">মোট যাচাই</string>
+    <string name="stat_unsure">নিশ্চিত নয়</string>
+    <string name="kind_breakdown">লেখা %1$d · ছবি %2$d · ভিডিও %3$d</string>
+    <string name="chart_week">দিনে কতগুলো যাচাই</string>
+    <string name="chart_month">সপ্তাহে কতগুলো যাচাই</string>
+    <string name="chart_all">মাসে কতগুলো যাচাই</string>
+    <string name="recent_unsure">নিশ্চিত নয়</string>
+    <string name="btn_clear_history">ইতিহাস মুছুন</string>
+    <string name="btn_logout">লগ আউট</string>
+    <string name="btn_delete_account">অ্যাকাউন্ট মুছুন</string>
+    <string name="btn_delete_continue">এগিয়ে যান</string>
+    <string name="clear_history_title">ইতিহাস মুছবেন?</string>
+    <string name="clear_history_body">এতে এই ফোন থেকে আপনার সংরক্ষিত যাচাই ও হিসাব মুছে যাবে। আপনার প্ল্যান বদলাবে না।</string>
+    <string name="logout_title">লগ আউট করবেন?</string>
+    <string name="logout_body">আবার লগ ইন করলে ইতিহাস পাবেন, আর প্রিমিয়াম আপনার অ্যাকাউন্টের সাথেই থাকবে।</string>
+    <string name="delete_title">অ্যাকাউন্ট মুছবেন?</string>
+    <string name="delete_body">এতে আপনার নাম, নম্বর, ইমেইল ও যাচাইয়ের ইতিহাস চিরতরে মুছে যাবে। বাকি প্রিমিয়াম সময়ও থাকবে না। এটি আপনি কি না নিশ্চিত হতে একটি কোড পাঠানো হবে।</string>
+
+    <string name="channel_summary">সাপ্তাহিক নিরাপত্তা সারাংশ</string>
+    <string name="channel_plan">প্ল্যানের রিমাইন্ডার</string>
+    <string name="summary_title">Jachai-এর সাথে আপনার সপ্তাহ</string>
+    <plurals name="summary_checked">
+        <item quantity="one">এই সপ্তাহে %dটি জিনিস যাচাই করেছেন।</item>
+        <item quantity="other">এই সপ্তাহে %dটি জিনিস যাচাই করেছেন।</item>
+    </plurals>
+    <plurals name="summary_fake_count">
+        <item quantity="one">%dটি সম্ভবত ভুয়া ছিল।</item>
+        <item quantity="other">%dটি সম্ভবত ভুয়া ছিল।</item>
+    </plurals>
+    <string name="summary_no_fakes">%1$s এবার কোনো ভুয়া পাওয়া যায়নি।</string>
+    <string name="summary_fakes">%1$s %2$s ফরোয়ার্ড না করার জন্য ধন্যবাদ।</string>
+    <string name="plan_trial_soon_title">আপনার ফ্রি ট্রায়াল শীঘ্রই শেষ হবে</string>
+    <string name="plan_soon_title">আপনার প্রিমিয়াম শীঘ্রই শেষ হবে</string>
+    <string name="plan_trial_ended_title">আপনার ফ্রি ট্রায়াল শেষ হয়েছে</string>
+    <string name="plan_ended_title">আপনার প্রিমিয়ামের মেয়াদ শেষ</string>
+    <string name="plan_soon_text">মেয়াদ শেষ হবে %1$s। সীমাহীন যাচাই আর বাবল রাখতে নবায়ন করুন।</string>
+    <string name="plan_ended_text">আপনি এখন ফ্রি প্ল্যানে, দিনে ৫টি যাচাই। ইতিহাস নিরাপদ আছে। নবায়ন করতে ট্যাপ করুন।</string>
+
+    <string name="set_read_aloud">ফলাফল পড়ে শোনান</string>
+    <string name="set_read_aloud_sub">যাচাই শেষ হলে Jachai ফলাফল পড়ে শোনাবে।</string>
+    <string name="set_notify_weekly">সাপ্তাহিক নিরাপত্তা সারাংশ</string>
+    <string name="set_notify_weekly_sub">রবিবার সন্ধ্যায়: এই সপ্তাহের যাচাই আর ধরা পড়া ভুয়া।</string>
+    <string name="set_notify_plan">প্ল্যানের রিমাইন্ডার</string>
+    <string name="set_notify_plan_sub">ট্রায়াল বা প্রিমিয়াম শেষ হওয়ার দুই দিন আগে।</string>
+    <string name="set_notify_blocked">ফোনের সেটিংসে Jachai-এর নোটিফিকেশন বন্ধ করা আছে।</string>
+    <string name="notify_blocked_title">নোটিফিকেশন বন্ধ আছে</string>
+    <string name="notify_blocked_body">আপনার ফোন Jachai-এর নোটিফিকেশন আটকে রেখেছে। সেটিংস খুলে নোটিফিকেশন চালু করুন, তারপর ফিরে আসুন।</string>
+    <string name="set_privacy_sub">আমরা কী রাখি, আর কীভাবে মুছবেন</string>
+    <string name="contact_subject">Jachai %1$s: সাহায্য</string>
+    <string name="toast_no_email_app">কোনো ইমেইল অ্যাপ পাওয়া যায়নি। আমাদের লিখুন: %1$s</string>
+
+    <string name="cd_verdict_fake">ফলাফল: সম্ভবত ভুয়া</string>
+    <string name="cd_verdict_real">ফলাফল: আসল মনে হচ্ছে</string>
+    <string name="cd_verdict_unsure">ফলাফল: নিশ্চিত নয়</string>
+    <string name="cd_verdict_error">যাচাই করা যায়নি</string>
+    <string name="saved_on">যাচাই করা হয়েছে %1$s</string>
+
+    <string-array name="country_names">
+        <item>🇧🇩 বাংলাদেশ (+880)</item>
+        <item>🇬🇧 যুক্তরাজ্য (+44)</item>
+        <item>🇺🇸 যুক্তরাষ্ট্র (+1)</item>
+        <item>🇨🇦 কানাডা (+1)</item>
+        <item>🇸🇦 সৌদি আরব (+966)</item>
+        <item>🇦🇪 সংযুক্ত আরব আমিরাত (+971)</item>
+        <item>🇶🇦 কাতার (+974)</item>
+        <item>🇰🇼 কুয়েত (+965)</item>
+        <item>🇴🇲 ওমান (+968)</item>
+        <item>🇲🇾 মালয়েশিয়া (+60)</item>
+        <item>🇸🇬 সিঙ্গাপুর (+65)</item>
+        <item>🇮🇹 ইতালি (+39)</item>
+        <item>🇦🇺 অস্ট্রেলিয়া (+61)</item>
+        <item>🇮🇳 ভারত (+91)</item>
+    </string-array>
+
+    <string name="privacy_body"><![CDATA[
+<p><b>আমরা কে।</b> ফরোয়ার্ড করার আগে মেসেজ, ছবি বা ভিডিও ভুয়া বা এআই-তৈরি কি না, তা যাচাই করতে Jachai সাহায্য করে।</p>
+<p><b>আপনার যে তথ্য রাখি।</b> আপনার নাম, মোবাইল নম্বর ও ইমেইল, যাতে লগ ইন করতে পারেন আর আমরা কোড পাঠাতে পারি। আপনার প্ল্যান ও তার মেয়াদ। প্রতিটি যাচাইয়ের সময়, যাতে ফ্রি যাচাই গোনা যায়। পেমেন্টের ক্ষেত্রে: প্ল্যান, টাকার পরিমাণ আর SSLCommerz রেফারেন্স। আপনার কার্ড বা মোবাইল ব্যাংকিংয়ের তথ্য আমরা কখনো দেখি না, রাখিও না।</p>
+<p><b>যা যাচাই করতে পাঠান।</b> লেখা, ছবি ও ভিডিও আমাদের সার্ভারে বিশ্লেষণ করে মুছে ফেলা হয়। এগুলো রাখা, বিক্রি বা বিজ্ঞাপনে ব্যবহার করা হয় না। ফলাফলের ইতিহাস থাকে আপনার ফোনে, আমাদের সার্ভারে নয়।</p>
+<p><b>আপনার ফোন।</b> ফ্রি ট্রায়াল যেন এক ফোনে একবারই নেওয়া হয়, শুধু সেজন্য ফোনের ডিভাইস আইডি ব্যবহার করি।</p>
+<p><b>যাদের সাথে শেয়ার করি।</b> কোড পাঠানোর এসএমএস ও ইমেইল সেবা, আর পেমেন্টের সময় SSLCommerz। আর কেউ নয়।</p>
+<p><b>নোটিফিকেশন।</b> শুধু সাপ্তাহিক সারাংশ আর প্ল্যানের রিমাইন্ডার। সেটিংস থেকে প্রতিটি বন্ধ করা যায়।</p>
+<p><b>তথ্য মুছে ফেলা।</b> প্রোফাইলে গিয়ে অ্যাকাউন্ট মুছুন চাপুন। আপনার নাম, নম্বর, ইমেইল ও যাচাইয়ের হিসাব সঙ্গে সঙ্গে মুছে যায়। পেমেন্টের রেকর্ড হিসাবের জন্য রাখা হয়, তবে আপনার নাম ছাড়া।</p>
+<p><b>প্রশ্ন থাকলে।</b> সেটিংসে যোগাযোগ অপশন ব্যবহার করুন।</p>
+]]></string>
 </resources>

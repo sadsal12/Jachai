@@ -23,7 +23,7 @@ Behind it:
 - A matcher compares claims with a curated library of known hoaxes.
 - A vision model flags AI-generated images.
 
-Jachai needs no account and keeps no uploads.
+Jachai keeps no uploads. An account needs only a name, a phone number and an email, each verified by a one-time code.
 
 ## Problem Statement
 False rumours on messaging apps have caused real harm in Bangladesh. In 2019, rumours that the Padma Bridge needed human heads led to mob attacks on innocent people (**TODO: add a news source link before submitting**). Generative AI now makes convincing fake photos, voices and videos cheap and fast.
@@ -50,9 +50,9 @@ Jachai brings verification to where rumours spread.
   - high contrast, light and dark mode;
   - Bangla or English interface.
 - **Private by design:**
-  - no account;
+  - the account holds only a name, phone number and email, and can be deleted from the app;
   - uploaded files are deleted after the check;
-  - activity stats are counted only on the phone.
+  - check history is stored only on the phone.
 
 **Architecture:** a native Android app (Java) talks to a FastAPI backend in one Docker container.
 1. Each check becomes a job with a hard time limit.
@@ -67,15 +67,15 @@ Jachai brings verification to where rumours spread.
 |---|---|
 | Unified, multilingual citizen-service assistant | One assistant for every citizen, in Bangla and English, built for older users first (large text, plain verdicts) |
 | Retrieval-grounded answers (RAG) | Each claim is matched against a curated library of known hoaxes; the verdict explains which hoax it matched and the fact behind it. No LLM generates the answer. |
-| Secure identity, data protection | Privacy by design, with no identity needed: no account, uploads deleted after the check, history kept only on the phone |
+| Secure identity, data protection | Phone and email sign-in with one-time codes (hashed, 5-minute expiry, attempt limits), sessions stored as hashes, in-app account deletion; uploads deleted after the check; history kept only on the phone |
 | Agents | A multi-step check pipeline (understand → read → retrieve → score → explain) with an honest fallback, plus a floating bubble that runs checks inside any app |
 | Service access and satisfaction | Works from the share menu, in the app, or over any app; answers in seconds; says when it isn't sure |
 
 **Business model (Bangladesh launch pricing, to be validated):**
-- **Free:** up to 5 checks a day, for everyone.
-- **Family:** unlimited checks, ৳149/month or ৳1,200/year, up to 4 phones. The buyer is the adult child, in Bangladesh or abroad; the people protected are parents and grandparents.
-- **Guardian:** ৳250/month. Everything in Family, plus planned alerts to the family when a parent receives a fake.
-- **Billing:** bKash, Nagad and carrier billing. **Next:** bundles with telecom operators and mobile wallets.
+- **Free:** 5 checks in any 24 hours, for everyone.
+- **Premium:** unlimited checks, the floating bubble and full Insights, ৳149 for 30 days or ৳1,200 for 365 days, with a 7-day free trial. The buyer is often the adult child, in Bangladesh or abroad, who pays and logs in on a parent's phone.
+- **Planned, not built:** a Guardian tier (about ৳250/month) that alerts the family when a parent receives a fake.
+- **Billing:** SSLCommerz (cards, bKash, Nagad, Rocket); the demo runs in the SSLCommerz sandbox. **Next:** carrier billing and telecom bundles.
 - **Price anchors:**
 
   | Product | Price |
@@ -104,10 +104,10 @@ Jachai brings verification to where rumours spread.
 **Foundation models called:** none at runtime. The backend makes no calls to hosted LLM APIs; all inference runs inside the container.
 
 **Personal data:**
-- No accounts, names or phone numbers are collected.
+- Accounts hold a name, phone number and email. One-time codes and session tokens are stored only as hashes. Deleting the account removes these; payment records are kept without the name.
 - Uploaded media are written to a temporary file, analysed, and deleted about 30 seconds after the job finishes.
 - Job results live only in server memory and expire after 15 minutes.
-- On the phone, the last five checks and the counters are stored in app-private storage, never sent anywhere.
+- On the phone, check history is stored in app-private storage and never uploaded. The server counts only the time of each check, for the free limit.
 - The bubble captures the screen only when the user taps it, after Android's screen-capture consent.
 
 ## Tooling & IDE

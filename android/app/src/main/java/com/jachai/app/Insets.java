@@ -6,10 +6,10 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 /** Edge-to-edge helper: the verdict colour fills behind the status bar, the content stays clear of it. */
-final class Insets {
+public final class Insets {
     private Insets() {}
 
-    static void padForSystemBars(View view) {
+    public static void padForSystemBars(View view) {
         final int left = view.getPaddingLeft(), top = view.getPaddingTop();
         final int right = view.getPaddingRight(), bottom = view.getPaddingBottom();
         ViewCompat.setOnApplyWindowInsetsListener(view, (v, windowInsets) -> {

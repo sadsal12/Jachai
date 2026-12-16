@@ -8,18 +8,21 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <!-- "Vibrate when AI or fake is detected" setting. -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Weekly safety summary and plan reminders (asked in context, Android 13+). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <!-- usesCleartextTraffic: allows http:// LAN URLs while testing. The demo build should use the HTTPS URL. -->
+    <!-- HTTPS only. Backups skip the sign-in session so a restored phone asks to log in again. -->
     <application
         android:name=".JachaiApp"
         android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Jachai"
-        android:usesCleartextTraffic="true">
+        android:theme="@style/Theme.Jachai">
 
         <activity
             android:name=".MainActivity"
@@ -33,6 +36,42 @@
         </activity>
 
         <activity
+            android:name=".account.WelcomeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".account.SignupActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".account.LoginActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".account.OtpActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".account.PlanActivity"
+            android:exported="false"
+            android:launchMode="singleTop" />
+        <!-- SSLCommerz returns here (jachai://pay/result) after checkout; the server status is what counts. -->
+        <activity
+            android:name=".account.PayReturnActivity"
+            android:exported="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="jachai" android:host="pay" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".PrivacyActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".SettingsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
@@ -43,6 +82,7 @@
             android:exported="true"
             android:label="@string/share_target_label"
             android:theme="@style/Theme.Jachai.Verdict"
+            android:launchMode="singleTop"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize">
             <intent-filter android:label="@string/share_target_label">
                 <action android:name="android.intent.action.SEND" />

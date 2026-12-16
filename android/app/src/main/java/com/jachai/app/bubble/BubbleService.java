@@ -11,6 +11,7 @@ import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.graphics.Bitmap;
 import android.graphics.PixelFormat;
+import android.graphics.drawable.InsetDrawable;
 import android.hardware.display.DisplayManager;
 import android.hardware.display.VirtualDisplay;
 import android.media.Image;
@@ -36,6 +37,7 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.ServiceCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.core.content.IntentCompat;
 
@@ -64,6 +66,11 @@ public class BubbleService extends Service {
     private static final int NOTIFICATION_ID = 42;
     private static final long HIDE_BEFORE_CAPTURE_MS = 300;
     private static final long LONG_PRESS_CLOSE_MS = 800;
+    /** Visible circle 44dp inside a 48dp window: smaller on screen, but still the minimum comfortable touch target. */
+    private static final int BUBBLE_VISIBLE_DP = 44, BUBBLE_TOUCH_DP = 48, BUBBLE_PAD_DP = 5;
+    /** Fades back after a touch so it hides less of what's underneath; fully opaque while in use. */
+    private static final float REST_ALPHA = 0.7f;
+    private static final long FADE_AFTER_MS = 1500;
     /** The rehearsed post used by the demo build (see BuildConfig.DEMO_BUBBLE). */
     private static final String DEMO_TEXT = "URGENT!! Please share with everyone. Child kidnappers are going around "
             + "collecting children's heads because the Padma Bridge construction needs human heads. Keep your kids "
@@ -98,7 +105,7 @@ public class BubbleService extends Service {
         windowManager.getDefaultDisplay().getRealMetrics(dm);
         screenWidth = dm.widthPixels;
         screenHeight = dm.heightPixels;
-        bubbleSize = Math.round(60 * dm.density);
+        bubbleSize = Math.round(BUBBLE_TOUCH_DP * dm.density);
     }
 
     @Nullable
@@ -220,10 +227,13 @@ public class BubbleService extends Service {
     private void showBubble() {
         bubble = new ImageView(this);
         bubble.setImageResource(R.drawable.ic_app_tile);
-        bubble.setBackgroundResource(R.drawable.bubble_bg);
-        int pad = Math.round(7 * getResources().getDisplayMetrics().density);
+        float density = getResources().getDisplayMetrics().density;
+        int inset = Math.round((BUBBLE_TOUCH_DP - BUBBLE_VISIBLE_DP) / 2f * density);
+        bubble.setBackground(new InsetDrawable(ContextCompat.getDrawable(this, R.drawable.bubble_bg), inset));
+        int pad = inset + Math.round(BUBBLE_PAD_DP * density);
         bubble.setPadding(pad, pad, pad, pad);
-        bubble.setElevation(8 * getResources().getDisplayMetrics().density);
+        bubble.setElevation(6 * density);
+        bubble.setAlpha(REST_ALPHA);
         bubble.setContentDescription(getString(R.string.bubble_notification_text));
 
         @SuppressWarnings("deprecation")
@@ -247,6 +257,8 @@ public class BubbleService extends Service {
             public boolean onTouch(View v, MotionEvent e) {
                 switch (e.getActionMasked()) {
                     case MotionEvent.ACTION_DOWN:
+                        main.removeCallbacks(fadeOut);
+                        v.setAlpha(1f);
                         startX = bubbleParams.x;
                         startY = bubbleParams.y;
                         downRawX = e.getRawX();
@@ -264,6 +276,7 @@ public class BubbleService extends Service {
                         }
                         return true;
                     case MotionEvent.ACTION_UP:
+                        main.postDelayed(fadeOut, FADE_AFTER_MS);
                         if (dragged) {
                             // Snap to the nearest side edge.
                             bubbleParams.x = bubbleParams.x + bubbleSize / 2 < screenWidth / 2 ? 0 : screenWidth - bubbleSize;
@@ -282,6 +295,10 @@ public class BubbleService extends Service {
         });
         windowManager.addView(bubble, bubbleParams);
     }
+
+    private final Runnable fadeOut = () -> {
+        if (bubble != null) bubble.animate().alpha(REST_ALPHA).setDuration(300).start();
+    };
 
     // ---------------------------------------------------------------- capture
 

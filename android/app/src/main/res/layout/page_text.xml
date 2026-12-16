@@ -65,7 +65,7 @@
                     android:paddingEnd="16dp"
                     android:paddingBottom="7dp"
                     android:textColor="@color/on_accent"
-                    android:textSize="15sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </FrameLayout>
@@ -138,6 +138,18 @@
             android:text="@string/btn_check_text"
             app:icon="@drawable/ic_shield_check" />
 
+        <!-- "3 of 5 free checks left today" / "Unlimited checks" / "Next free check at 4:15 PM" -->
+        <TextView
+            android:id="@+id/quota_text"
+            style="@style/Text.Muted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:visibility="gone" />
+
         <!-- The rest of the app, one tap away -->
         <TextView
             style="@style/Text.Section"
@@ -185,7 +197,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="@string/tile_media_sub"
-                    android:textSize="15sp" />
+                    android:textSize="16sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -223,7 +235,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="@string/tile_bubble_sub"
-                    android:textSize="15sp" />
+                    android:textSize="16sp" />
             </LinearLayout>
         </LinearLayout>
 
