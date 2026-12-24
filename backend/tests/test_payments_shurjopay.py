@@ -72,6 +72,18 @@ def test_init_sends_account_details(client, sp):
     assert client.get("/me", headers=h).json()["entitlement"]["sandbox"] is True
 
 
+def test_loopback_base_uses_the_tunnel_host(client, sp, monkeypatch):
+    """A phone elsewhere can't reach 127.0.0.1: send it back to the host it used (the tunnel)."""
+    monkeypatch.setattr(config, "PUBLIC_BASE_URL", "http://127.0.0.1:8000")
+    h = auth_headers(signup(client))
+    client.post("/pay/init", json={"plan": "monthly"},
+                headers={**h, "host": "abc-def.trycloudflare.com", "x-forwarded-proto": "https"})
+    assert sp.requests[-1]["return_url"] == "https://abc-def.trycloudflare.com/pay/sp/return"
+    monkeypatch.setattr(config, "PUBLIC_BASE_URL", "auto")
+    client.post("/pay/init", json={"plan": "monthly"}, headers={**h, "host": "10.0.2.2:8000"})
+    assert sp.requests[-1]["return_url"] == "http://10.0.2.2:8000/pay/sp/return"
+
+
 def test_needs_credentials(client, sp, monkeypatch):
     h = auth_headers(signup(client))
     monkeypatch.setattr(config, "SP_PASSWORD", "")

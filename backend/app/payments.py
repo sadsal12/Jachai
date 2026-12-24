@@ -16,7 +16,7 @@ import logging
 import secrets
 import time
 from typing import Optional
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 import httpx
 from fastapi import APIRouter, Depends, Request
@@ -51,6 +51,26 @@ def configured() -> bool:
     if config.PAYMENT_PROVIDER == "sslcommerz":
         return bool(config.SSLCZ_STORE_ID and config.SSLCZ_STORE_PASS)
     return False
+
+
+_LOCAL_HOSTS = {"127.0.0.1", "localhost", "0.0.0.0", "::1"}
+
+
+def return_base(request: Request) -> str:
+    """Where the gateway sends the browser back to.
+
+    PUBLIC_BASE_URL wins when it is a real address. When it is a loopback address (or "auto"), a phone
+    elsewhere could never reach it, so use the address the phone itself used to reach us, e.g. the
+    Cloudflare tunnel host. Quick-tunnel URLs change on every start, so this saves editing .env each time.
+    """
+    base = config.PUBLIC_BASE_URL
+    if base.lower() != "auto" and (urlsplit(base).hostname or "") not in _LOCAL_HOSTS:
+        return base
+    host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(",")[0].strip()
+    if not host:
+        return base
+    proto = (request.headers.get("x-forwarded-proto") or request.url.scheme).split(",")[0].strip()
+    return f"{proto}://{host}"
 
 
 def sp_base() -> str:
@@ -240,7 +260,7 @@ def init(body: PayInit, request: Request, caller: Caller = Depends(require_user)
     with db.tx() as c:
         c.execute("INSERT INTO payments(tran_id, user_id, plan, amount, currency, status, created_at) "
                   "VALUES (?,?,?,?,?,'pending',?)", (tran_id, caller.id, body.plan, plan["amount"], CURRENCY, db.now()))
-    base = config.PUBLIC_BASE_URL
+    base = return_base(request)
     if config.PAYMENT_PROVIDER == "shurjopay":
         return _init_shurjopay(tran_id, plan, u, base, request.client.host if request.client else "127.0.0.1")
     form = {
