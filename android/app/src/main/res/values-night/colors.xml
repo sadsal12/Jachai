@@ -25,4 +25,7 @@
     <color name="icon_bg">#0E0E0F</color>
     <color name="icon_tile">#F5F5F4</color>
     <color name="icon_mark">#111111</color>
+    <!-- Premium marker (the Profile icon in the nav bar). Darker on light surfaces, brighter on the ink pill. -->
+    <color name="gold">#E8C15A</color>
+    <color name="gold_on_ink">#B8860B</color>
 </resources>

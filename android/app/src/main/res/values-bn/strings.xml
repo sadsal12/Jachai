@@ -6,6 +6,7 @@
     <string name="nav_media">মিডিয়া</string>
     <string name="nav_bubble">বাবল</string>
     <string name="nav_profile">প্রোফাইল</string>
+    <string name="nav_profile_premium">প্রোফাইল, প্রিমিয়াম</string>
     <string name="greeting_morning">শুভ সকাল</string>
     <string name="greeting_afternoon">শুভ অপরাহ্ন</string>
     <string name="greeting_evening">শুভ সন্ধ্যা</string>

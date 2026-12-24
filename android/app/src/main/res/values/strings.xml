@@ -8,6 +8,7 @@
     <string name="nav_media">Media</string>
     <string name="nav_bubble">Bubble</string>
     <string name="nav_profile">Profile</string>
+    <string name="nav_profile_premium">Profile, Premium</string>
     <string name="greeting_morning">Good morning</string>
     <string name="greeting_afternoon">Good afternoon</string>
     <string name="greeting_evening">Good evening</string>

@@ -199,7 +199,7 @@ public class SettingsActivity extends BaseActivity {
                     : id == R.id.size_large ? UiPrefs.SIZE_LARGE : UiPrefs.SIZE_XLARGE;
             if (size == UiPrefs.textSize(this)) return;
             UiPrefs.setTextSize(this, size);
-            recreate();
+            restartSmoothly();
         });
     }
 

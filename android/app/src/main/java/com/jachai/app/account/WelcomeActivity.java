@@ -71,7 +71,8 @@ public class WelcomeActivity extends BaseActivity {
 
         // Always from the first page. Returning users don't need to page through: "I already have an account"
         // is on every page, and Skip jumps to the end.
-        page = savedInstanceState != null ? savedInstanceState.getInt(STATE_PAGE) : 0;
+        Bundle restored = restoredState(savedInstanceState);
+        page = restored != null ? restored.getInt(STATE_PAGE) : 0;
         next.setOnClickListener(v -> {
             if (page < TITLES.length - 1) {
                 go(page + 1);
@@ -92,7 +93,7 @@ public class WelcomeActivity extends BaseActivity {
         render();
 
         int notice = getIntent().getIntExtra(EXTRA_NOTICE, 0);
-        if (notice != 0 && savedInstanceState == null) Toast.makeText(this, notice, Toast.LENGTH_LONG).show();
+        if (notice != 0 && restored == null) Toast.makeText(this, notice, Toast.LENGTH_LONG).show();
     }
 
     @Override

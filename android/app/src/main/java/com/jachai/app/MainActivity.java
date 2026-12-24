@@ -133,9 +133,10 @@ public class MainActivity extends BaseActivity {
         nav.addTab(R.drawable.ic_person, R.string.nav_profile);
         nav.setOnTabSelectedListener(i -> showPage(i, true));
         nav.setOnTabReselectedListener(i -> ((ScrollView) pages[i]).smoothScrollTo(0, 0));
-        int tab = savedInstanceState != null ? savedInstanceState.getInt(STATE_TAB, TAB_TEXT)
+        Bundle restored = restoredState(savedInstanceState);
+        int tab = restored != null ? restored.getInt(STATE_TAB, TAB_TEXT)
                 : getIntent().getIntExtra(EXTRA_TAB, TAB_TEXT);
-        if (savedInstanceState != null) range = StatsAggregator.Range.values()[savedInstanceState.getInt(STATE_RANGE)];
+        if (restored != null) range = StatsAggregator.Range.values()[restored.getInt(STATE_RANGE)];
         nav.select(tab, false);
         showPage(tab, false);
 
@@ -620,6 +621,7 @@ public class MainActivity extends BaseActivity {
     private void renderPlanCard(@Nullable ApiModels.Entitlement e) {
         TextView planName = findViewById(R.id.plan_name), planDetail = findViewById(R.id.plan_detail);
         MaterialButton planButton = findViewById(R.id.btn_plan);
+        nav.setTabHighlight(TAB_PROFILE, Account.isUnlimited(this) ? R.string.nav_profile_premium : 0);
         String tier = e != null ? e.tier : ApiModels.Entitlement.FREE;
         String until = e != null && e.expiresAt != null
                 ? DateFormat.getMediumDateFormat(this).format(new Date((long) (e.expiresAt * 1000))) : "";

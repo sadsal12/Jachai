@@ -42,4 +42,7 @@
     <color name="icon_mark">#FFFFFF</color>
 
     <color name="brand">#1A1B22</color>
+    <!-- Premium marker (the Profile icon in the nav bar). Darker on light surfaces, brighter on the ink pill. -->
+    <color name="gold">#B8860B</color>
+    <color name="gold_on_ink">#E8C15A</color>
 </resources>

@@ -43,6 +43,8 @@ public class FloatingNavBar extends LinearLayout {
     private static final long SLIDE_MS = 320;
 
     private final List<LinearLayout> items = new ArrayList<>();
+    private final List<Integer> labels = new ArrayList<>();
+    private final List<Integer> highlights = new ArrayList<>();  // 0 = none, else the content description to use
     private final Paint pillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF pill = new RectF();
     private final RectF from = new RectF();
@@ -110,6 +112,8 @@ public class FloatingNavBar extends LinearLayout {
             if (listener != null) listener.onTabSelected(index);
         });
         items.add(item);
+        labels.add(label);
+        highlights.add(0);
         addView(item, new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
         styleItem(item, false, false);
     }
@@ -126,6 +130,18 @@ public class FloatingNavBar extends LinearLayout {
         selected = index;
         for (int i = 0; i < items.size(); i++) styleItem(items.get(i), i == index, slideIt);
         requestLayout();
+    }
+
+    /**
+     * Marks a tab in gold (e.g. Profile for Premium accounts): only its icon changes colour.
+     * Pass 0 as description to clear it.
+     */
+    public void setTabHighlight(int index, @StringRes int description) {
+        if (index < 0 || index >= items.size() || highlights.get(index) == description) return;
+        highlights.set(index, description);
+        LinearLayout item = items.get(index);
+        item.setContentDescription(getContext().getString(description != 0 ? description : labels.get(index)));
+        styleItem(item, index == selected, false);
     }
 
     public int getSelected() {
@@ -175,7 +191,10 @@ public class FloatingNavBar extends LinearLayout {
         ImageView icon = (ImageView) item.getChildAt(0);
         TextView label = (TextView) item.getChildAt(1);
         int fg = ContextCompat.getColor(getContext(), active ? R.color.on_ink : R.color.text_muted);
-        icon.setImageTintList(ColorStateList.valueOf(fg));
+        int index = items.indexOf(item);
+        boolean gold = index >= 0 && highlights.get(index) != 0;
+        icon.setImageTintList(ColorStateList.valueOf(!gold ? fg
+                : ContextCompat.getColor(getContext(), active ? R.color.gold_on_ink : R.color.gold)));
         label.setTextColor(fg);
         label.setVisibility(active ? VISIBLE : GONE);
         item.setSelected(active);
