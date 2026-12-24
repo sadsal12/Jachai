@@ -2,8 +2,11 @@
 <resources>
     <!-- One theme for both modes: the colour roles point at resources that values-night/colors.xml overrides. -->
     <style name="Theme.Jachai" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/accent</item>
-        <item name="colorOnPrimary">@color/on_accent</item>
+        <!-- Focus rings, switches and links use the accent at ink strength so they reach 4.5:1. -->
+        <item name="colorPrimary">@color/accent_ink</item>
+        <!-- Dialogs on the plain surface: Material otherwise tints them toward the primary colour. -->
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Jachai.Dialog</item>
+        <item name="colorOnPrimary">@color/on_accent_ink</item>
         <item name="colorPrimaryContainer">@color/accent_soft</item>
         <item name="colorOnPrimaryContainer">@color/text_primary</item>
         <item name="colorSecondary">@color/accent</item>
@@ -11,6 +14,12 @@
         <item name="colorSecondaryContainer">@color/accent_soft</item>
         <item name="colorOnSecondaryContainer">@color/text_primary</item>
         <item name="colorSurface">@color/surface</item>
+        <!-- Material 3 tints dialogs, menus and sheets with these; keep them neutral. -->
+        <item name="colorSurfaceContainerLowest">@color/surface</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="colorSurfaceContainerHighest">@color/field_bg</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorOnSurfaceVariant">@color/text_muted</item>
         <item name="colorOutline">@color/outline</item>
@@ -32,5 +41,13 @@
     <!-- Starts on the loading colour so there's no white flash when launched from the share sheet. -->
     <style name="Theme.Jachai.Verdict" parent="Theme.Jachai">
         <item name="android:windowBackground">@color/verdict_loading</item>
+    </style>
+    <style name="ThemeOverlay.Jachai.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="alertDialogStyle">@style/Jachai.Dialog</item>
+        <item name="elevationOverlayEnabled">false</item>
+    </style>
+
+    <style name="Jachai.Dialog" parent="MaterialAlertDialog.Material3">
+        <item name="backgroundTint">@color/surface</item>
     </style>
 </resources>

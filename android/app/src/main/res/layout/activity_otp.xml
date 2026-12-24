@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Enter the code(s). Sign-up may need two (SMS + email); log-in and account deletion need one. -->
+<!-- Enter the code. Only the channel the person chose (SMS or email) is shown. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/scroll"
@@ -17,15 +17,9 @@
         android:paddingEnd="@dimen/page_padding"
         android:paddingBottom="32dp">
 
-        <com.google.android.material.button.MaterialButton
+        <ImageButton
             android:id="@+id/btn_back"
-            style="@style/Button.Secondary"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingStart="18dp"
-            android:paddingEnd="24dp"
-            android:text="@string/btn_back"
-            app:icon="@drawable/ic_back" />
+            style="@style/Button.Back" />
 
         <TextView
             android:id="@+id/otp_title"
@@ -157,6 +151,7 @@
             android:visibility="gone" />
 
         <TextView
+            android:id="@+id/otp_tip"
             style="@style/Text.Muted"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

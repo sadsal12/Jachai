@@ -1,4 +1,4 @@
-"""Accounts: sign up with phone + email, sign in with a one-time code, bearer-token sessions.
+"""Accounts: sign up with a phone number or an email, sign in with a one-time code, bearer-token sessions.
 
 Errors are HTTPException(status, detail={"code": ..., ...}) so the app can show its own translated message.
 """
@@ -226,6 +226,21 @@ def public_user(u: dict) -> dict:
             "plan_chosen": u["plan_chosen"], "created_at": u["created_at"]}
 
 
+def contacts(user) -> list[str]:
+    """The phone and/or email an account has (an account may have only one)."""
+    return [v for v in (user["phone"], user["email"]) if v]
+
+
+def user_channel(user, wants: str) -> Optional[str]:
+    """Where to send this account a code: the channel asked for if the account has it and it can be sent,
+    otherwise the other one. None if neither works."""
+    order = [wants, "email" if wants == "sms" else "sms"]
+    for ch in order:
+        if user["phone" if ch == "sms" else "email"] and can_send(ch):
+            return ch
+    return None
+
+
 def find_user(identifier: str) -> Optional[dict]:
     email = normalize_email(identifier) if "@" in (identifier or "") else None
     phone = None if email else normalize_phone(identifier)
@@ -240,28 +255,32 @@ def find_user(identifier: str) -> Optional[dict]:
 
 class SignupStart(BaseModel):
     name: str = Field(max_length=80)
-    phone: str = Field(max_length=32)
-    email: str = Field(max_length=254)
+    phone: str = Field("", max_length=32, description="Sign up with a phone number or an email (or both)")
+    email: str = Field("", max_length=254)
     country: str = Field("880", max_length=4, description="Default calling code for local numbers")
 
 
 class SignupVerify(BaseModel):
     name: str = Field(max_length=80)
-    phone: str = Field(max_length=32)
-    email: str = Field(max_length=254)
+    phone: str = Field("", max_length=32)
+    email: str = Field("", max_length=254)
     country: str = Field("880", max_length=4)
     sms_code: Optional[str] = Field(None, max_length=10)
-    email_code: str = Field(max_length=10)
+    email_code: Optional[str] = Field(None, max_length=10)
 
 
 def _signup_fields(name: Optional[str], phone_raw: str, email_raw: str, country: str):
+    """Returns (phone, email); either may be None, but not both. A field that was filled in must be valid."""
     if name is not None and not name.strip():
         fail(400, "invalid_name", field="name")
-    phone = normalize_phone(phone_raw, country.lstrip("+") or "880")
-    if not phone:
+    phone_raw, email_raw = (phone_raw or "").strip(), (email_raw or "").strip()
+    if not phone_raw and not email_raw:
+        fail(400, "missing_contact", field="phone")
+    phone = normalize_phone(phone_raw, country.lstrip("+") or "880") if phone_raw else None
+    if phone_raw and not phone:
         fail(400, "invalid_phone", field="phone")
-    email = normalize_email(email_raw)
-    if not email:
+    email = normalize_email(email_raw) if email_raw else None
+    if email_raw and not email:
         fail(400, "invalid_email", field="email")
     return phone, email
 
@@ -270,13 +289,18 @@ def _signup_fields(name: Optional[str], phone_raw: str, email_raw: str, country:
 def signup_start(body: SignupStart, request: Request):
     phone, email = _signup_fields(body.name, body.phone, body.email, body.country)
     for field, value in (("phone", phone), ("email", email)):
-        if db.one(f"SELECT 1 FROM users WHERE deleted_at IS NULL AND {field}=?", value):
+        if value and db.one(f"SELECT 1 FROM users WHERE deleted_at IS NULL AND {field}=?", value):
             fail(409, "account_exists", field=field)
-    if not can_send("email"):
+    # Email sign-up needs email delivery; phone-only sign-up needs SMS. Both given: email is required, SMS optional.
+    if email and not can_send("email"):
         fail(503, "signup_unavailable")
+    if not email and not can_send("sms"):
+        fail(503, "channel_unavailable", channel="sms", field="phone")
     _limit_ip(request)
-    sent = {"email": issue_code(email, "email", "signup")}
-    if can_send("sms"):
+    sent = {}
+    if email:
+        sent["email"] = issue_code(email, "email", "signup")
+    if phone and can_send("sms"):
         sent["sms"] = issue_code(phone, "sms", "signup")
     return {"phone": phone, "email": email, "channels": sorted(sent), "sent": sent,
             "expires_in": config.OTP_TTL_S, "resend_after": config.OTP_RESEND_S}
@@ -285,20 +309,24 @@ def signup_start(body: SignupStart, request: Request):
 @router.post("/signup/resend")
 def signup_resend(body: SignupStart, request: Request, channel: str = "email"):
     phone, email = _signup_fields(body.name, body.phone, body.email, body.country)
-    if channel not in ("sms", "email") or not can_send(channel):
+    target = phone if channel == "sms" else email if channel == "email" else None
+    if not target or not can_send(channel):
         fail(400, "channel_unavailable", channel=channel)
     _limit_ip(request)
-    sent = issue_code(phone if channel == "sms" else email, channel, "signup")
+    sent = issue_code(target, channel, "signup")
     return {"sent": {channel: sent}, "expires_in": config.OTP_TTL_S, "resend_after": config.OTP_RESEND_S}
 
 
 @router.post("/signup/verify")
 def signup_verify(body: SignupVerify, x_jachai_device: Optional[str] = Header(None)):
     phone, email = _signup_fields(body.name, body.phone, body.email, body.country)
-    # Check both codes before using either up: a typo in the SMS code must not burn a correct email code.
-    rows = [check_code([email], "signup", body.email_code, field="email_code", consume=False)]
+    # Check every code before using any up: a typo in one must not burn a correct other one.
+    rows = []
+    if email:
+        rows.append(check_code([email], "signup", body.email_code or "", field="email_code", consume=False))
     phone_verified = False
-    if pending_code([phone], "signup"):
+    # Phone-only sign-up always needs the SMS code; with an email too, only if one was sent.
+    if phone and (not email or pending_code([phone], "signup")):
         rows.append(check_code([phone], "signup", body.sms_code or "", field="sms_code", consume=False))
         phone_verified = True
     consume_codes(*rows)
@@ -306,10 +334,11 @@ def signup_verify(body: SignupVerify, x_jachai_device: Optional[str] = Header(No
     try:
         with db.tx() as c:
             cur = c.execute("INSERT INTO users(name, phone, email, phone_verified, email_verified, created_at) "
-                            "VALUES (?,?,?,?,1,?)", (display, phone, email, int(phone_verified), db.now()))
+                            "VALUES (?,?,?,?,?,?)",
+                            (display, phone, email, int(phone_verified), int(bool(email)), db.now()))
             user_id = cur.lastrowid
     except sqlite3.IntegrityError:
-        fail(409, "account_exists", field="phone")
+        fail(409, "account_exists", field="email" if email else "phone")
     token = create_session(user_id, clean_device(x_jachai_device))
     user = dict(db.one("SELECT * FROM users WHERE id=?", user_id))
     return {"token": token, "user": public_user(user)}
@@ -333,8 +362,8 @@ def login_start(body: LoginStart, request: Request):
     wants = body.channel or ("email" if "@" in body.identifier else "sms")
     if wants not in ("sms", "email"):
         fail(400, "channel_unavailable", channel=wants)
-    channel = wants if can_send(wants) else "email"  # no SMS gateway: the code goes to the account's email
-    if not can_send(channel):
+    channel = user_channel(user, wants)
+    if channel is None:
         fail(503, "signup_unavailable")
     _limit_ip(request)
     sent = issue_code(user["phone"] if channel == "sms" else user["email"], channel, "login")
@@ -346,7 +375,7 @@ def login_verify(body: LoginVerify, x_jachai_device: Optional[str] = Header(None
     user = find_user(body.identifier)
     if user is None:
         fail(404, "no_account")
-    row = check_code([user["phone"], user["email"]], "login", body.code)
+    row = check_code(contacts(user), "login", body.code)
     if row["channel"] == "sms" and not user["phone_verified"]:
         with db.tx() as c:
             c.execute("UPDATE users SET phone_verified=1 WHERE id=?", (user["id"],))

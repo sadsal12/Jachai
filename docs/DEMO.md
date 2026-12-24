@@ -2,6 +2,10 @@
 
 Two flows, one control case, a backup video. Nothing else goes on stage.
 
+> **Server moved or down?** On the first screen or on Log in, hold the headline for 5 seconds: *Developer settings*
+> opens without a login. Type the server address, tap **Save & test**, look for "Connected". **Reset** goes back to
+> the address built into the APK. Works in debug and release builds (release needs an `https://` address).
+
 ## Night before (on mobile data, not venue Wi-Fi)
 
 - [ ] Railway: model **on** (`ENABLE_ML` unset or `true`), latest commit deployed.
@@ -38,9 +42,9 @@ Wait for `warm.`, then open Jachai once on the phone (the home screen should say
 
 | # | Say | Do | Expect |
 |---|---|---|---|
-| 1 | "This video is going round WhatsApp. Is it real?" | Gallery → Demo → **fake video** → Share → **Check with Jachai** | 🔴 **সম্ভবত ভুয়া / Likely fake**, frames checked |
-| 2 | "Now a forwarded post in Bengali." | Gallery → Demo → **hoax screenshot** → Share → Jachai | 🔴 **পরিচিত গুজব / Known hoax**, with the fact-check |
-| — | "And it doesn't cry wolf." (control) | Gallery → Demo → **real photo** → Share → Jachai | 🟢 **সম্ভবত আসল / Likely authentic** |
+| 1 | "This video is going round WhatsApp. Is it real?" | Gallery → Demo → **fake video** → Share → **Check with Jachai** | 🔴 **Likely fake** (সম্ভবত ভুয়া), frames checked |
+| 2 | "Now a forwarded post in Bengali." | Gallery → Demo → **hoax screenshot** → Share → Jachai | 🔴 **Known hoax** (পরিচিত গুজব), with the fact-check |
+| — | "And it doesn't cry wolf." (control) | Gallery → Demo → **real photo** → Share → Jachai | 🟢 **Looks real** (আসল মনে হচ্ছে) |
 | + | "One tap to warn the group." | On the red screen tap **Share · শেয়ার** → WhatsApp | Verdict + fact text in the chat |
 
 The floating bubble is **not** in the live demo; mention it verbally as the path for private posts.

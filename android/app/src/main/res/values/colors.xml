@@ -1,16 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- V2 palette, light mode. Dark mode overrides the surface/text roles in values-night/colors.xml. -->
+    <!-- Light mode: an iOS-style grouped look. Grey page, white cards, hairlines, black ink for actions.
+         Dark mode overrides the surface/text roles in values-night/colors.xml. -->
     <color name="accent">#8CA8F9</color>
     <color name="on_accent">#1A1B22</color>
-    <color name="bg">#F8F9FA</color>
+    <!-- The accent as ink: links and text buttons need 4.5:1 on white, which #8CA8F9 doesn't reach. -->
+    <color name="accent_ink">#3557D6</color>
+    <color name="on_accent_ink">#FFFFFF</color>
+    <!-- Primary actions: black buttons with white text (the brand's primary colour). -->
+    <color name="ink">#111111</color>
+    <color name="on_ink">#FFFFFF</color>
+
+    <color name="bg">#F2F2F7</color>
     <color name="surface">#FFFFFF</color>
     <color name="nav_bg">#FFFFFF</color>
-    <color name="field_bg">#F1F3F7</color>
-    <color name="accent_soft">#E7EDFE</color>
-    <color name="text_primary">#1A1B22</color>
-    <color name="text_muted">#5B6170</color>
-    <color name="outline">#DDE1E8</color>
+    <color name="field_bg">#E9E9EE</color>
+    <color name="accent_soft">#ECF0FD</color>
+    <color name="text_primary">#1C1C1E</color>
+    <color name="text_muted">#6C6C70</color>
+    <color name="outline">#E2E2E7</color>
 
     <color name="status_ok">#2E7D32</color>
     <color name="status_wait">#E0A100</color>
@@ -22,6 +30,11 @@
     <color name="verdict_loading">#1A1B22</color>
     <color name="verdict_neutral">#455A64</color>
     <color name="on_verdict_secondary">#E6FFFFFF</color>
+
+    <!-- Premium pass card: stays dark in both modes, like a physical card. -->
+    <color name="pass_bg">#141416</color>
+    <color name="pass_text">#FFFFFF</color>
+    <color name="pass_muted">#A3A3AA</color>
 
     <!-- App icon (B3). Night versions flip to a light tile so it stays visible on dark surfaces. -->
     <color name="icon_bg">#FFFFFF</color>

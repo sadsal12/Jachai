@@ -54,7 +54,7 @@
             android:name=".account.PlanActivity"
             android:exported="false"
             android:launchMode="singleTop" />
-        <!-- SSLCommerz returns here (jachai://pay/result) after checkout; the server status is what counts. -->
+        <!-- The payment gateway (SSLCommerz or shurjoPay) returns here (jachai://pay/result) after checkout; the server status is what counts. -->
         <activity
             android:name=".account.PayReturnActivity"
             android:exported="true"

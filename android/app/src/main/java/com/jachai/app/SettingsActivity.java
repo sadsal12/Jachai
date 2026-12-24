@@ -79,7 +79,8 @@ public class SettingsActivity extends BaseActivity {
         weekly.setOnCheckedChangeListener((b, on) -> onNotificationSwitch(b, on, true));
         plan.setOnCheckedChangeListener((b, on) -> onNotificationSwitch(b, on, false));
 
-        // The server address is a developer tool: release builds always use the built-in server.
+        // The server address is a developer tool: shown here in debug builds; any build has the hidden menu
+        // (hold the headline for 5 seconds on the first screen or Log in).
         if (BuildConfig.DEBUG) {
             findViewById(R.id.server_section).setVisibility(View.VISIBLE);
             serverUrl = findViewById(R.id.server_url);

@@ -231,3 +231,62 @@ def test_production_refuses_dev_echo(monkeypatch):
     assert any("OTP_DEV_ECHO" in p for p in config.check_startup())
     monkeypatch.setattr(config, "OTP_DEV_ECHO", False)
     assert config.check_startup() == []
+
+
+# ---------------------------------------------------------------- one contact only
+
+EMAIL_ONLY = {"name": "Rahima Begum", "email": "rahima@example.com"}
+PHONE_ONLY = {"name": "Rahima Begum", "phone": "01712345678"}
+
+
+def test_signup_with_email_only_sends_only_email_code(client):
+    r = client.post("/auth/signup/start", json=EMAIL_ONLY).json()
+    assert r["channels"] == ["email"] and r["phone"] is None
+    r = client.post("/auth/signup/verify", json={**EMAIL_ONLY, "email_code": r["sent"]["email"]["dev_code"]})
+    assert r.status_code == 200
+    user = r.json()["user"]
+    assert user["phone"] is None and user["email"] == "rahima@example.com" and user["email_verified"]
+
+
+def test_signup_with_phone_only_sends_only_sms_code(client):
+    r = client.post("/auth/signup/start", json=PHONE_ONLY).json()
+    assert r["channels"] == ["sms"] and r["email"] is None
+    bad = client.post("/auth/signup/verify", json=PHONE_ONLY)
+    assert bad.status_code == 400
+    r = client.post("/auth/signup/verify", json={**PHONE_ONLY, "sms_code": r["sent"]["sms"]["dev_code"]})
+    assert r.status_code == 200
+    user = r.json()["user"]
+    assert user["email"] is None and user["phone"] == "+8801712345678" and user["phone_verified"]
+    assert not user["email_verified"]
+
+
+def test_signup_needs_phone_or_email(client):
+    r = client.post("/auth/signup/start", json={"name": "Rahima Begum"})
+    assert r.status_code == 400 and r.json()["detail"]["code"] == "missing_contact"
+
+
+def test_phone_only_signup_needs_sms(client, monkeypatch):
+    monkeypatch.setattr(auth, "can_send", lambda channel: channel == "email")
+    r = client.post("/auth/signup/start", json=PHONE_ONLY)
+    assert r.status_code == 503 and r.json()["detail"]["code"] == "channel_unavailable"
+
+
+def test_phone_only_account_logs_in_and_deletes_by_sms(client):
+    sent = client.post("/auth/signup/start", json=PHONE_ONLY).json()["sent"]
+    token = client.post("/auth/signup/verify", json={**PHONE_ONLY, "sms_code": sent["sms"]["dev_code"]}).json()["token"]
+    # Asking for email falls back to the only channel the account has.
+    r = client.post("/auth/login/start", json={"identifier": "01712345678", "channel": "email"}).json()
+    assert r["channel"] == "sms"
+    r = client.post("/auth/login/verify", json={"identifier": "01712345678", "code": r["dev_code"]})
+    assert r.status_code == 200
+    h = auth_headers(token)
+    d = client.post("/me/delete/start", headers=h).json()
+    assert d["channel"] == "sms"
+    assert client.post("/me/delete", json={"code": d["dev_code"]}, headers=h).json()["status"] == "deleted"
+
+
+def test_email_only_account_logs_in(client):
+    sent = client.post("/auth/signup/start", json=EMAIL_ONLY).json()["sent"]
+    client.post("/auth/signup/verify", json={**EMAIL_ONLY, "email_code": sent["email"]["dev_code"]})
+    r = client.post("/auth/login/start", json={"identifier": "rahima@example.com", "channel": "sms"}).json()
+    assert r["channel"] == "email"

@@ -127,8 +127,9 @@ Settings are environment variables; see `backend/.env.example`. The important on
 - Accounts and plans: `DB_PATH` (SQLite), `OTP_SECRET`, `FREE_CHECKS=5`, `FREE_WINDOW_H=24`, `TRIAL_DAYS=7`.
 - Sign-in codes: an SMS provider (`SMS_PROVIDER=bulksmsbd` or `twilio` plus its keys) and SMTP for email.
   `OTP_DEV_ECHO=true` shows the code in the app instead, for demos only.
-- Payments: `SSLCZ_STORE_ID`, `SSLCZ_STORE_PASS`, `SSLCZ_SANDBOX=true`, and `PUBLIC_BASE_URL` (where SSLCommerz sends
-  the browser back to).
+- Payments: `PAYMENT_PROVIDER=shurjopay` or `sslcommerz`, plus `PUBLIC_BASE_URL` (where the gateway sends the browser
+  back to). shurjoPay: `SP_USERNAME`, `SP_PASSWORD`, `SP_PREFIX`, `SP_SANDBOX=true` (its shared sandbox login is in
+  `.env.example`). SSLCommerz: `SSLCZ_STORE_ID`, `SSLCZ_STORE_PASS`, `SSLCZ_SANDBOX=true`.
 - `APP_ENV=production` refuses to start with `OTP_DEV_ECHO`, `MOCK_MODE` or demo overrides on, or without `OTP_SECRET`.
 
 **Deploy on Railway:** GitHub repo → *Deploy from repo* → Root Directory `backend` → *Generate Domain*. Keep *Serverless* off so the in-memory job store isn't wiped. **Add a volume mounted at `/data`**: accounts, plans and payments live in `/data/jachai.db` (the Dockerfile sets `DB_PATH`), and without a volume every redeploy deletes them. Set the account, code and payment variables above. With `ENABLE_ML=true` the service needs about 1–1.5 GB RAM. Point an UptimeRobot HTTP monitor at `/health` for down alerts.
@@ -141,7 +142,7 @@ cd android
 .\gradlew.bat assembleRelease     # app/build/outputs/apk/release/app-release.apk
 ```
 
-- **Server:** set `api.baseUrl=https://…/` in `android/local.properties` (required). For an emulator against a backend on this PC: `.\gradlew.bat assembleDebug -Papi.baseUrl=http://127.0.0.1:8000/` and `adb reverse tcp:8000 tcp:8000`. Only debug builds show **Settings → Server** and allow `http://`.
+- **Server:** set `api.baseUrl=https://…/` in `android/local.properties` (required). For an emulator against a backend on this PC: `.\gradlew.bat assembleDebug -Papi.baseUrl=http://127.0.0.1:8000/` and `adb reverse tcp:8000 tcp:8000`. Only debug builds show **Settings → Server** and allow `http://`. In any build, before logging in, hold the headline on the first screen or on Log in for 5 seconds to open **Developer settings** and change the server (release builds need an `https://` address).
 - **Contact us:** set `support.email=…` in `local.properties`; the row is hidden without it.
 - **Signing:** release builds are signed only with the release keystore; there is no debug-key fallback. The `demo` build type keeps the debug key for side-loading.
 - **Tests:** `.\gradlew.bat testDebugUnitTest lintDebug` (Insights maths across time zones, phone and email checks, the weekly reminder time).
@@ -158,7 +159,7 @@ cd android
 | Floating bubble | Done, tested end to end on the emulator |
 | V2.1 polish (new Text, Media and Profile pages, sliding nav) and new app icon | Built; not yet tested on a device |
 | Accounts: phone + email sign-up with one-time codes, log-in, log-out, delete account | Done; tested on the emulator against the local backend |
-| Plans: free (5 checks / 24 h), 7-day trial, Premium; paywall, quota counter, expiry | Done; tested on the emulator. The SSLCommerz sandbox checkout itself couldn't be reached from the test network (see *Before the pitch*) |
+| Plans: free (5 checks / 24 h), 7-day trial, Premium; paywall, quota counter, expiry | Done; tested on the emulator. shurjoPay sandbox added (Dec 2026) because the SSLCommerz sandbox was unreachable; SSLCommerz remains selectable |
 | History, Insights (week / month / all time), weekly summary and plan reminders | Done; tested on the emulator |
 
 ## Business model
@@ -169,7 +170,7 @@ What the app implements today (see [docs/TARGET_GROUP.md](docs/TARGET_GROUP.md) 
 - **Premium:** unlimited checks, the floating bubble, and monthly and all-time Insights. **৳149 for 30 days or ৳1,200 for 365 days**, prepaid; it doesn't renew by itself.
 - **Free trial:** 7 days of Premium, once per account and once per phone.
 - **Restore on a new phone:** log in. Premium belongs to the account, not the phone.
-- **Payment:** SSLCommerz (cards, bKash, Nagad, Rocket and others). The demo uses the SSLCommerz **sandbox**, so no real money moves.
+- **Payment:** shurjoPay or SSLCommerz (cards, bKash, Nagad, Rocket and others), chosen with `PAYMENT_PROVIDER`. The demo uses the gateway's **sandbox**, so no real money moves.
 
 ## Roadmap
 
@@ -177,7 +178,7 @@ What the app implements today (see [docs/TARGET_GROUP.md](docs/TARGET_GROUP.md) 
 - Fine-tuned deepfake classifier on Bangladeshi-context media.
 - Crowdsourced hoax database with a moderation pipeline, fed by fact-checkers.
 - Sync check history across phones (today it stays on the phone it was made on; Premium already follows the account).
-- Switch SSLCommerz from sandbox to a live store, and add carrier billing.
+- Move the chosen gateway (shurjoPay or SSLCommerz) from sandbox to a live merchant account, and add carrier billing.
 
 ## Before the pitch
 
@@ -185,6 +186,6 @@ What the app implements today (see [docs/TARGET_GROUP.md](docs/TARGET_GROUP.md) 
 - Check the detector model's licence on its Hugging Face page.
 - Run a trademark and reverse-image search on the app icon.
 - Deploy the 0.5.0 backend to Railway with a `/data` volume; the app needs its new `/auth`, `/me` and `/pay` endpoints.
-- Run one SSLCommerz sandbox checkout each for success, fail and cancel, with your own sandbox store, on a network
-  that reaches `sandbox.sslcommerz.com`.
+- Run one sandbox checkout each for success, fail and cancel on the emulator (shurjoPay works today with its shared
+  sandbox login; SSLCommerz needs your own sandbox store and a network that reaches `sandbox.sslcommerz.com`).
 - Follow [docs/DEMO.md](docs/DEMO.md).

@@ -60,9 +60,8 @@ store = JobStore()
 # Last resort if even the fallback fails: an honest "can't tell" rendered as a cautious green.
 _EMERGENCY = {
     "verdict": "green", "label": "NO_KNOWN_MATCH", "confidence": 0.4, "engine": "fallback",
-    "title": {"en": "Could not verify", "bn": "যাচাই করা যায়নি"},
-    "explanation": {"en": "We couldn't analyse this right now. Treat it with caution and check the source.",
-                    "bn": "এই মুহূর্তে বিশ্লেষণ করা যায়নি। সাবধান থাকুন এবং উৎস যাচাই করুন।"},
+    "title": {"en": "Not sure", "bn": "নিশ্চিত নয়"},
+    "explanation": {"en": "We couldn't check this right now.", "bn": "এই মুহূর্তে যাচাই করা যায়নি।"},
 }
 
 

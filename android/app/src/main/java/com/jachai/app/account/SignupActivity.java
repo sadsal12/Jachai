@@ -11,6 +11,7 @@ import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.gson.Gson;
@@ -27,7 +28,10 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-/** Name, phone (with country, Bangladesh first) and email. Mistakes are shown under the field before any code is sent. */
+/**
+ * Name, then a phone number (with country, Bangladesh first) or an email: one of them, chosen with a switch. Only
+ * the chosen field is shown and only its code is sent. Mistakes are shown under the field before any code is sent.
+ */
 public class SignupActivity extends BaseActivity {
     private TextInputLayout nameLayout, phoneLayout, emailLayout;
     private TextInputEditText name, phone, email;
@@ -35,7 +39,9 @@ public class SignupActivity extends BaseActivity {
     private String[] countryCodes;
     private TextView formError;
     private MaterialButton continueButton, loginInstead;
-    private View progress;
+    private View progress, phoneGroup;
+    private MaterialButtonToggleGroup method;
+    private static final String STATE_EMAIL = "use_email";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,6 +61,15 @@ public class SignupActivity extends BaseActivity {
         continueButton = findViewById(R.id.btn_continue);
         loginInstead = findViewById(R.id.btn_login_instead);
         progress = findViewById(R.id.progress);
+        phoneGroup = findViewById(R.id.phone_group);
+        method = findViewById(R.id.method_group);
+        if (savedInstanceState != null && savedInstanceState.getBoolean(STATE_EMAIL)) method.check(R.id.method_email);
+        showMethod();
+        method.addOnButtonCheckedListener((g, id, checked) -> {
+            if (!checked) return;
+            formError.setVisibility(View.GONE);
+            showMethod();
+        });
 
         countryCodes = getResources().getStringArray(R.array.country_codes);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, R.layout.item_spinner,
@@ -71,12 +86,35 @@ public class SignupActivity extends BaseActivity {
 
         // Check each field when the person moves on from it, not on every keystroke.
         name.setOnFocusChangeListener((v, has) -> { if (!has) checkName(); });
-        phone.setOnFocusChangeListener((v, has) -> { if (!has) checkPhone(); });
-        email.setOnFocusChangeListener((v, has) -> { if (!has) checkEmail(); });
+        // Leaving a field empty is not a mistake yet (Send code still flags it); a wrong value is.
+        phone.setOnFocusChangeListener((v, has) -> { if (!has && !text(phone).trim().isEmpty()) checkPhone(); });
+        email.setOnFocusChangeListener((v, has) -> { if (!has && !text(email).trim().isEmpty()) checkEmail(); });
         email.setOnEditorActionListener((v, actionId, event) -> {
             submit();
             return true;
         });
+        phone.setOnEditorActionListener((v, actionId, event) -> {
+            submit();
+            return true;
+        });
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean(STATE_EMAIL, useEmail());
+    }
+
+    private boolean useEmail() {
+        return method.getCheckedButtonId() == R.id.method_email;
+    }
+
+    /** Show only the chosen field; the other one is cleared of errors so it can't block the form. */
+    private void showMethod() {
+        boolean mail = useEmail();
+        phoneGroup.setVisibility(mail ? View.GONE : View.VISIBLE);
+        emailLayout.setVisibility(mail ? View.VISIBLE : View.GONE);
+        (mail ? phoneLayout : emailLayout).setError(null);
     }
 
     private String code() {
@@ -103,14 +141,16 @@ public class SignupActivity extends BaseActivity {
 
     private void submit() {
         formError.setVisibility(View.GONE);
-        boolean ok = checkName() & checkPhone() & checkEmail();
+        boolean mail = useEmail();
+        boolean ok = checkName() & (mail ? checkEmail() : checkPhone());
         if (!ok) return;
         if (!Net.isOnline(this)) {
             showError(getString(R.string.err_offline));
             return;
         }
-        ApiModels.SignupRequest req = new ApiModels.SignupRequest(text(name).trim(), text(phone).trim(),
-                text(email).trim(), code());
+        // The other field is left out (null), so the server sends a code only to the chosen one.
+        ApiModels.SignupRequest req = new ApiModels.SignupRequest(text(name).trim(),
+                mail ? null : text(phone).trim(), mail ? text(email).trim() : null, code());
         setBusy(true);
         ApiClient.get(this).signupStart(req).enqueue(new Callback<ApiModels.SignupStarted>() {
             @Override

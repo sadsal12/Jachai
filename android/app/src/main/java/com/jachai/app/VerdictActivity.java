@@ -113,7 +113,7 @@ public class VerdictActivity extends BaseActivity {
     @Nullable private String checkedText;
 
     private View root, loadingGroup, resultGroup, hero, certaintyCard, adviceCard, buttonBar, loadingIcon;
-    private TextView loadingTip, titleBn, titleEn, explanationBn, explanationEn, confidenceLabel, detail;
+    private TextView loadingTip, title, explanation, confidenceLabel, detail;
     private TextView certaintyWord, advice;
     private ImageView icon, adviceIcon;
     private ProgressBar confidenceBar;
@@ -140,15 +140,13 @@ public class VerdictActivity extends BaseActivity {
         loadingIcon = findViewById(R.id.loading_icon);
         hero = findViewById(R.id.hero);
         icon = findViewById(R.id.verdict_icon);
-        titleBn = findViewById(R.id.verdict_title_bn);
-        titleEn = findViewById(R.id.verdict_title_en);
+        title = findViewById(R.id.verdict_title);
         certaintyCard = findViewById(R.id.certainty_card);
         certaintyWord = findViewById(R.id.certainty_word);
         adviceCard = findViewById(R.id.advice_card);
         adviceIcon = findViewById(R.id.advice_icon);
         advice = findViewById(R.id.advice);
-        explanationBn = findViewById(R.id.explanation_bn);
-        explanationEn = findViewById(R.id.explanation_en);
+        explanation = findViewById(R.id.explanation);
         confidenceBar = findViewById(R.id.confidence_bar);
         confidenceLabel = findViewById(R.id.confidence_label);
         detail = findViewById(R.id.detail);
@@ -416,10 +414,11 @@ public class VerdictActivity extends BaseActivity {
         icon.setContentDescription(getString(red ? R.string.cd_verdict_fake : unsure ? R.string.cd_verdict_unsure
                 : R.string.cd_verdict_real));
 
-        titleBn.setText(r.title != null ? r.title.bn : getString(red ? R.string.fallback_red_bn : R.string.fallback_green_bn));
-        titleEn.setText(r.title != null ? r.title.en : getString(red ? R.string.fallback_red_en : R.string.fallback_green_en));
-        explanationBn.setText(r.explanation != null ? r.explanation.bn : "");
-        explanationEn.setText(r.explanation != null ? r.explanation.en : "");
+        // Only the app's language: the server sends both, the reader needs one.
+        boolean bangla = isBangla();
+        title.setText(r.title != null ? nz(bangla ? r.title.bn : r.title.en)
+                : getString(red ? R.string.fallback_red : R.string.fallback_green));
+        explanation.setText(r.explanation != null ? nz(bangla ? r.explanation.bn : r.explanation.en) : "");
 
         // Words first ("Very sure"), the number second: easier to grasp than a bare percentage.
         int pct = r.confidence != null ? (int) Math.round(r.confidence * 100) : 0;
@@ -456,12 +455,8 @@ public class VerdictActivity extends BaseActivity {
             Account.refresh(this, null);  // bring the free-checks count back in line with the server
         }
 
-        if (r.matchedClaim != null) {
-            detail.setText(getString(R.string.matched_claim_fmt, nz(r.matchedClaim.claimBn), nz(r.matchedClaim.claimEn)));
-            detail.setVisibility(View.VISIBLE);
-        } else {
-            detail.setVisibility(View.GONE);
-        }
+        // The "Why" line already quotes the matched hoax, so no separate claim box.
+        detail.setVisibility(View.GONE);
         retryButton.setVisibility(View.GONE);
         shareButton.setVisibility(r.title != null ? View.VISIBLE : View.GONE);
         showResultGroup();
@@ -483,7 +478,7 @@ public class VerdictActivity extends BaseActivity {
     }
 
     private void showError(@StringRes int message) {
-        showErrorState(R.string.error_title_bn, R.string.error_title_en, getString(message),
+        showErrorState(R.string.error_title, getString(message),
                 R.string.btn_retry, R.drawable.ic_refresh, () -> start(getIntent()));
     }
 
@@ -491,8 +486,8 @@ public class VerdictActivity extends BaseActivity {
         if (e.is("quota")) {
             Double next = e.nextFreeAt;
             String when = next != null ? Times.nextFree(this, next) : "";
-            String body = next != null ? getString(R.string.error_quota_at, when, when) : getString(R.string.error_quota);
-            showErrorState(R.string.quota_title_bn, R.string.quota_title_en, body, R.string.btn_go_premium_both,
+            String body = next != null ? getString(R.string.error_quota_at, when) : getString(R.string.error_quota);
+            showErrorState(R.string.quota_title, body, R.string.btn_go_premium_both,
                     R.drawable.ic_shield_check, () -> {
                         startActivity(PlanActivity.intent(this, PlanActivity.REASON_QUOTA)
                                 .putExtra(PlanActivity.EXTRA_NEXT_FREE_AT, next != null ? next : 0d));
@@ -507,25 +502,22 @@ public class VerdictActivity extends BaseActivity {
     }
 
     private void showSignedOut() {
-        showErrorState(R.string.error_title_bn, R.string.error_title_en, getString(R.string.error_signed_out),
+        showErrorState(R.string.error_title, getString(R.string.error_signed_out),
                 R.string.btn_sign_in_both, R.drawable.ic_person, () -> {
                     startActivity(WelcomeActivity.restart(this, 0));
                     finish();
                 });
     }
 
-    /** {@code message}: "Bangla line\nEnglish line". The action button does what this error needs. */
-    private void showErrorState(@StringRes int titleBnRes, @StringRes int titleEnRes, String message,
+    /** One title and one message, in the app's language. The action button does what this error needs. */
+    private void showErrorState(@StringRes int titleRes, String message,
                                 @StringRes int actionText, int actionIcon, Runnable action) {
         handler.removeCallbacksAndMessages(null);
         setHero(R.color.verdict_neutral);
         icon.setImageResource(R.drawable.ic_verdict_error);
         icon.setContentDescription(getString(R.string.cd_verdict_error));
-        titleBn.setText(titleBnRes);
-        titleEn.setText(titleEnRes);
-        String[] both = message.split("\n", 2);
-        explanationBn.setText(both[0]);
-        explanationEn.setText(both.length > 1 ? both[1] : "");
+        title.setText(titleRes);
+        explanation.setText(message);
         certaintyCard.setVisibility(View.GONE);
         adviceCard.setVisibility(View.GONE);
         detail.setVisibility(View.GONE);
@@ -567,12 +559,8 @@ public class VerdictActivity extends BaseActivity {
 
     /** Speaks the title, the advice and the explanation in the app's language, if the phone has that voice. */
     private void prepareSpeech(ApiModels.Result r, @StringRes int adviceRes, boolean speakNow) {
-        boolean bangla = isBangla();
-        String[] adviceBoth = getString(adviceRes).split("\n", 2);
-        String title = r.title != null ? (bangla ? r.title.bn : r.title.en) : "";
-        String why = r.explanation != null ? (bangla ? r.explanation.bn : r.explanation.en) : "";
-        String adv = bangla || adviceBoth.length < 2 ? adviceBoth[0] : adviceBoth[1];
-        spokenText = title + ". " + adv + " " + why;
+        // The same words as on screen, which are already in the app's language.
+        spokenText = title.getText() + ". " + getString(adviceRes) + " " + explanation.getText();
         autoSpeak = speakNow;
         if (tts != null) {
             onTtsReady();
@@ -618,8 +606,7 @@ public class VerdictActivity extends BaseActivity {
      * look at in a family group) plus the text, for apps that only take text.
      */
     private void shareResult() {
-        String text = titleBn.getText() + " · " + titleEn.getText() + "\n\n"
-                + explanationBn.getText() + "\n\n" + explanationEn.getText() + "\n\n" + getString(R.string.share_result_footer);
+        String text = title.getText() + "\n\n" + explanation.getText() + "\n\n" + getString(R.string.share_result_footer);
         Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
         Uri card = verdictCard();
         if (card != null) {

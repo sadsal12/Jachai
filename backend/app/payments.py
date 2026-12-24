@@ -1,11 +1,15 @@
-"""Premium purchases through SSLCommerz (sandbox by default: test cards, no real money).
+"""Premium purchases through SSLCommerz or shurjoPay (PAYMENT_PROVIDER; sandbox by default, no real money).
 
-Flow: app -> POST /pay/init -> GatewayPageURL opened in a browser tab -> customer pays -> SSLCommerz posts to
-/pay/success (browser) and /pay/ipn (server-to-server) -> we confirm with the validation API, check the amount,
+SSLCommerz: app -> POST /pay/init -> GatewayPageURL opened in a browser tab -> customer pays -> SSLCommerz posts
+to /pay/success (browser) and /pay/ipn (server-to-server) -> we confirm with the validation API, check the amount,
 extend the subscription once -> the success page sends the browser back to the app (jachai://pay/result).
 
-Nothing from the browser is trusted: a payment counts only after the validation API says VALID/VALIDATED for
-our tran_id with the exact plan amount. settle() is idempotent so success + IPN never extend twice.
+shurjoPay: app -> POST /pay/init -> checkout_url (bKash, Nagad, Rocket, cards, internet banking) -> shurjoPay sends
+the browser to /pay/sp/return or /pay/sp/cancel with ?order_id= -> we ask shurjoPay's verification API, check the
+amount, extend once -> same return page.
+
+Nothing from the browser is trusted: a payment counts only after the gateway's own API confirms it for our
+tran_id with the exact plan amount. Settling is idempotent so repeated callbacks never extend twice.
 """
 import html
 import logging
@@ -40,7 +44,17 @@ def gateway_base() -> str:
 
 
 def configured() -> bool:
-    return bool(config.SSLCZ_STORE_ID and config.SSLCZ_STORE_PASS and config.PUBLIC_BASE_URL)
+    if not config.PUBLIC_BASE_URL:
+        return False
+    if config.PAYMENT_PROVIDER == "shurjopay":
+        return bool(config.SP_USERNAME and config.SP_PASSWORD)
+    if config.PAYMENT_PROVIDER == "sslcommerz":
+        return bool(config.SSLCZ_STORE_ID and config.SSLCZ_STORE_PASS)
+    return False
+
+
+def sp_base() -> str:
+    return "https://sandbox.shurjopayment.com" if config.SP_SANDBOX else "https://engine.shurjopayment.com"
 
 
 # Network calls are separate functions so tests can replace them.
@@ -58,6 +72,35 @@ def _validate_request(val_id: str) -> dict:
     return r.json()
 
 
+def _sp_token() -> dict:
+    """A shurjoPay bearer token ({token, store_id, ...}); it lasts 15 minutes, so one is fetched per call."""
+    r = httpx.post(f"{sp_base()}/api/get_token", timeout=_TIMEOUT,
+                   json={"username": config.SP_USERNAME, "password": config.SP_PASSWORD})
+    r.raise_for_status()
+    res = r.json()
+    if not res.get("token"):
+        raise RuntimeError(f"shurjoPay login refused: {res.get('message')}")
+    return res
+
+
+def _sp_pay_request(body: dict) -> dict:
+    auth = _sp_token()
+    body = {**body, "token": auth["token"], "store_id": auth["store_id"]}
+    r = httpx.post(f"{sp_base()}/api/secret-pay", json=body, timeout=_TIMEOUT,
+                   headers={"Authorization": f"Bearer {auth['token']}"})
+    r.raise_for_status()
+    return r.json()
+
+
+def _sp_verify_request(sp_order_id: str) -> dict:
+    auth = _sp_token()
+    r = httpx.post(f"{sp_base()}/api/verification", json={"order_id": sp_order_id}, timeout=_TIMEOUT,
+                   headers={"Authorization": f"Bearer {auth['token']}"})
+    r.raise_for_status()
+    res = r.json()
+    return (res[0] if res else {}) if isinstance(res, list) else res
+
+
 # ---------------------------------------------------------------- core
 
 def settle(tran_id: str, val_id: str) -> str:
@@ -68,6 +111,9 @@ def settle(tran_id: str, val_id: str) -> str:
         return "unknown"
     if pay["status"] == "paid":
         return "paid"
+    if (pay["val_id"] or "").startswith(_SP_REF):
+        log.warning("settle: %s is a shurjoPay order; SSLCommerz callback ignored", tran_id)
+        return pay["status"]
     try:
         v = _validate_request(val_id)
     except Exception as exc:
@@ -82,11 +128,17 @@ def settle(tran_id: str, val_id: str) -> str:
             c.execute("UPDATE payments SET status='invalid', val_id=? WHERE tran_id=? AND status='pending'",
                       (val_id, tran_id))
         return "invalid"
+    return _grant(pay, val_id)
+
+
+def _grant(pay, ref: str) -> str:
+    """Marks a confirmed payment paid and extends Premium, exactly once."""
+    tran_id = pay["tran_id"]
     days = PLANS[pay["plan"]]["days"]
     with db.tx() as c:
         # Re-check inside the lock: the browser callback and the IPN can arrive together.
         cur = c.execute("UPDATE payments SET status='paid', val_id=?, paid_at=? WHERE tran_id=? AND status!='paid'",
-                        (val_id, db.now(), tran_id))
+                        (ref, db.now(), tran_id))
         if cur.rowcount == 0:
             return "paid"
         if pay["user_id"] is None:
@@ -100,6 +152,55 @@ def settle(tran_id: str, val_id: str) -> str:
                   (pay["user_id"], pay["plan"], start + days * 86400, tran_id))
     log.info("payment %s settled: %s", tran_id, pay["plan"])
     return "paid"
+
+
+# shurjoPay sp_code values: 1000 paid; 1068 initiated (customer hasn't finished); 1002 cancelled; others failed.
+SP_PAID, SP_INITIATED, SP_CANCELLED = "1000", "1068", "1002"
+_SP_REF = "sp:"  # payments.val_id prefix for a shurjoPay order id (SSLCommerz val_ids are stored bare)
+
+
+def settle_sp(sp_order_id: str) -> tuple[str, str]:
+    """Confirms a shurjoPay order with its verification API and grants Premium once.
+    Returns (status, tran_id); status is paid, pending, cancelled, failed, invalid or unknown."""
+    pay = db.one("SELECT * FROM payments WHERE val_id=?", _SP_REF + sp_order_id) if sp_order_id else None
+    if pay is None:
+        log.warning("settle_sp: unknown order %s", sp_order_id)
+        return "unknown", ""
+    tran_id = pay["tran_id"]
+    if pay["status"] == "paid":
+        return "paid", tran_id
+    try:
+        v = _sp_verify_request(sp_order_id)
+    except Exception as exc:
+        log.warning("shurjoPay verification failed for %s: %r", tran_id, exc)
+        return "pending", tran_id  # a later return or status check can settle it
+    code = str(v.get("sp_code", ""))
+    if code == SP_INITIATED:
+        return "pending", tran_id
+    if code == SP_PAID:
+        ok = (v.get("order_id") == sp_order_id and v.get("customer_order_id") == tran_id
+              and v.get("currency") == pay["currency"] and _amount(v.get("amount")) == pay["amount"])
+        if ok:
+            return _grant(pay, _SP_REF + sp_order_id), tran_id
+        log.warning("shurjoPay order %s failed checks: amount=%s currency=%s", tran_id, v.get("amount"),
+                    v.get("currency"))
+        _close(tran_id, "invalid")
+        return "invalid", tran_id
+    status = "cancelled" if code == SP_CANCELLED else "failed"
+    log.info("shurjoPay order %s not paid: %s %s", tran_id, code, v.get("sp_message"))
+    _close(tran_id, status)
+    return status, tran_id
+
+
+# Gateways insist on both; an account may have only one. The payer confirms their own details on the gateway page.
+NO_EMAIL = "no-reply@jachai.app"
+NO_PHONE = "+8801700000000"
+
+
+def _local_phone(e164: str) -> str:
+    """shurjoPay wants an 11-digit Bangladeshi number (01XXXXXXXXX); other countries go as plain digits."""
+    digits = "".join(ch for ch in (e164 or "") if ch.isdigit())
+    return "0" + digits[3:] if digits.startswith("880") and len(digits) == 13 else digits
 
 
 def _amount(raw) -> Optional[float]:
@@ -122,12 +223,13 @@ class PayInit(BaseModel):
 
 @router.get("/plans")
 def plans():
-    return {"currency": CURRENCY, "sandbox": config.SSLCZ_SANDBOX, "configured": configured(),
+    return {"currency": CURRENCY, "sandbox": config.payment_sandbox(), "configured": configured(),
+            "provider": config.PAYMENT_PROVIDER,
             "plans": [{"id": k, "amount": v["amount"], "days": v["days"]} for k, v in PLANS.items()]}
 
 
 @router.post("/init")
-def init(body: PayInit, caller: Caller = Depends(require_user)):
+def init(body: PayInit, request: Request, caller: Caller = Depends(require_user)):
     plan = PLANS.get(body.plan)
     if plan is None:
         fail(400, "invalid_plan")
@@ -139,12 +241,14 @@ def init(body: PayInit, caller: Caller = Depends(require_user)):
         c.execute("INSERT INTO payments(tran_id, user_id, plan, amount, currency, status, created_at) "
                   "VALUES (?,?,?,?,?,'pending',?)", (tran_id, caller.id, body.plan, plan["amount"], CURRENCY, db.now()))
     base = config.PUBLIC_BASE_URL
+    if config.PAYMENT_PROVIDER == "shurjopay":
+        return _init_shurjopay(tran_id, plan, u, base, request.client.host if request.client else "127.0.0.1")
     form = {
         "store_id": config.SSLCZ_STORE_ID, "store_passwd": config.SSLCZ_STORE_PASS,
         "total_amount": f"{plan['amount']:.2f}", "currency": CURRENCY, "tran_id": tran_id,
         "success_url": f"{base}/pay/success", "fail_url": f"{base}/pay/fail",
         "cancel_url": f"{base}/pay/cancel", "ipn_url": f"{base}/pay/ipn",
-        "cus_name": u["name"] or "Jachai user", "cus_email": u["email"], "cus_phone": u["phone"],
+        "cus_name": u["name"] or "Jachai user", "cus_email": u["email"] or NO_EMAIL, "cus_phone": u["phone"] or NO_PHONE,
         "cus_add1": "N/A", "cus_city": "N/A", "cus_country": "Bangladesh",
         "shipping_method": "NO", "num_of_item": 1,
         "product_name": plan["name"], "product_category": "Subscription", "product_profile": "non-physical-goods",
@@ -165,12 +269,46 @@ def init(body: PayInit, caller: Caller = Depends(require_user)):
             "sandbox": config.SSLCZ_SANDBOX}
 
 
+def _init_shurjopay(tran_id: str, plan: dict, u, base: str, client_ip: str) -> dict:
+    body = {
+        "prefix": config.SP_PREFIX or "JCH", "currency": CURRENCY, "amount": plan["amount"], "order_id": tran_id,
+        "return_url": f"{base}/pay/sp/return", "cancel_url": f"{base}/pay/sp/cancel", "client_ip": client_ip,
+        "customer_name": u["name"] or "Jachai user", "customer_phone": _local_phone(u["phone"] or NO_PHONE),
+        "customer_email": u["email"] or NO_EMAIL, "customer_address": "N/A", "customer_city": "Dhaka",
+        "customer_state": "Dhaka", "customer_postcode": "1000", "customer_country": "Bangladesh",
+        "value1": plan["name"],
+    }
+    try:
+        res = _sp_pay_request(body)
+    except Exception as exc:
+        log.warning("shurjoPay session failed: %r", exc)
+        _close(tran_id, "failed")
+        fail(502, "gateway_unavailable")
+    url, sp_order_id = res.get("checkout_url"), res.get("sp_order_id")
+    if not url or not sp_order_id:
+        log.warning("shurjoPay refused session: %s", res.get("message") or res)
+        _close(tran_id, "failed")
+        fail(502, "gateway_unavailable")
+    # val_id holds the gateway's reference: shurjoPay returns with its own order id, not ours.
+    with db.tx() as c:
+        c.execute("UPDATE payments SET val_id=? WHERE tran_id=?", (_SP_REF + sp_order_id, tran_id))
+    return {"tran_id": tran_id, "gateway_url": url, "amount": plan["amount"], "currency": CURRENCY,
+            "sandbox": config.SP_SANDBOX}
+
+
 @router.get("/status/{tran_id}")
 def pay_status(tran_id: str, caller: Caller = Depends(require_user)):
     pay = db.one("SELECT tran_id, plan, amount, currency, status, created_at, paid_at FROM payments "
                  "WHERE tran_id=? AND user_id=?", tran_id, caller.id)
     if pay is None:
         fail(404, "unknown_payment")
+    if pay["status"] == "pending":
+        ref = db.one("SELECT val_id FROM payments WHERE tran_id=?", tran_id)["val_id"]
+        if ref and ref.startswith(_SP_REF):
+            # shurjoPay has no server-to-server notice: if the browser never came back, ask shurjoPay now.
+            settle_sp(ref[len(_SP_REF):])
+            pay = db.one("SELECT tran_id, plan, amount, currency, status, created_at, paid_at FROM payments "
+                         "WHERE tran_id=?", tran_id)
     return {"payment": dict(pay), "entitlement": entitlements.status(caller.id, caller.device_id)}
 
 
@@ -213,6 +351,23 @@ async def ipn(request: Request):
     if not tran_id or not val_id:
         return {"status": "ignored"}
     return {"status": settle(tran_id, val_id)}
+
+
+@router.get("/sp/return", response_class=HTMLResponse)
+def sp_return(order_id: str = ""):
+    status, tran_id = settle_sp(order_id)
+    return _back_to_app({"paid": "success", "pending": "pending", "cancelled": "cancelled"}.get(status, "failed"),
+                        tran_id)
+
+
+@router.get("/sp/cancel", response_class=HTMLResponse)
+def sp_cancel(order_id: str = ""):
+    # Still asked of shurjoPay: a "cancel" link must not undo a payment that actually went through.
+    status, tran_id = settle_sp(order_id)
+    if status == "pending":
+        _close(tran_id, "cancelled")
+        status = "cancelled"
+    return _back_to_app({"paid": "success", "cancelled": "cancelled"}.get(status, "failed"), tran_id)
 
 
 _TEXT = {

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stand-in for a photo in the onboarding illustration: one neutral tone, slightly lit from the top. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="22dp" />
+    <gradient android:angle="270" android:startColor="#C9CED8" android:endColor="#9AA2B1" />
+</shape>

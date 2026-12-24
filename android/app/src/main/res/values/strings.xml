@@ -116,6 +116,10 @@
     <string name="status_checking">Checking…</string>
     <string name="status_offline">Not connected</string>
     <string name="btn_save_server">Save &amp; test</string>
+    <string name="dev_settings_title">Developer settings</string>
+    <string name="dev_server_hint">Server address. Leave it empty or tap Reset to use the one built into the app.</string>
+    <string name="btn_reset_default">Reset</string>
+    <string name="btn_close">Close</string>
     <string name="server_checking">Checking server…</string>
     <string name="server_ok">Connected to server (v%1$s)</string>
     <string name="server_ok_mock">Connected (v%1$s) · MOCK MODE</string>
@@ -132,55 +136,54 @@
     <string name="btn_ok">OK</string>
     <string name="share_result_chooser">Share result</string>
 
-    <!-- Verdict screen: always Bengali + English stacked, so these are not translated -->
-    <string name="loading_title_bn" translatable="false">যাচাই করা হচ্ছে…</string>
-    <string name="loading_title_en" translatable="false">Checking…</string>
-    <string-array name="loading_tips" translatable="false">
-        <item>পরিচিত গুজবের সাথে মেলানো হচ্ছে…\nChecking against known hoaxes…</item>
-        <item>এআই-তৈরির লক্ষণ খোঁজা হচ্ছে…\nLooking for signs of AI generation…</item>
-        <item>ছবির খুঁটিনাটি বিশ্লেষণ হচ্ছে…\nAnalysing image details…</item>
-        <item>শেয়ার করার আগে যাচাই করুন\nVerify before you forward</item>
+    <!-- Verdict screen: only the app's language, short lines for readers of every age -->
+    <string name="loading_title">Checking…</string>
+    <string-array name="loading_tips">
+        <item>Comparing with known hoaxes</item>
+        <item>Looking for signs of AI</item>
+        <item>Almost done</item>
     </string-array>
-    <string name="how_sure" translatable="false">কতটা নিশ্চিত? · How sure?</string>
-    <string name="certainty_high" translatable="false">খুবই নিশ্চিত · Very sure</string>
-    <string name="certainty_mid" translatable="false">মোটামুটি নিশ্চিত · Fairly sure</string>
-    <string name="certainty_low" translatable="false">পুরোপুরি নিশ্চিত নয় · Not fully sure</string>
+    <string name="certainty_high">Very sure</string>
+    <string name="certainty_mid">Fairly sure</string>
+    <string name="certainty_low">Not sure</string>
     <string name="confidence_fmt" translatable="false">%1$d%%</string>
-    <string name="advice_title" translatable="false">এখন কী করবেন? · What to do</string>
-    <string name="advice_red" translatable="false">এটি ফরোয়ার্ড করবেন না। বিশ্বস্ত সংবাদমাধ্যমে মিলিয়ে দেখুন।\nDon\'t forward this. Check it with a trusted news source.</string>
-    <string name="advice_green" translatable="false">বড় কোনো সমস্যা পাওয়া যায়নি, তবু শেয়ার করার আগে উৎস দেখে নিন।\nNo clear signs of a fake, but check the source before sharing.</string>
-    <string name="advice_unsure" translatable="false">নিশ্চিত হওয়া যায়নি। সাবধান থাকুন এবং শেয়ার করার আগে উৎস দেখে নিন।\nWe couldn\'t be sure. Be careful and check the source before sharing.</string>
-    <string name="why_title" translatable="false">কেন? · Why?</string>
-    <string name="matched_claim_fmt" translatable="false">পরিচিত গুজব · Known hoax:\n%1$s\n%2$s</string>
-    <string name="btn_done" translatable="false">Done · ঠিক আছে</string>
-    <string name="btn_retry" translatable="false">Retry · আবার</string>
-    <string name="btn_share" translatable="false">Share · শেয়ার</string>
-    <string name="share_result_footer" translatable="false">— Jachai দিয়ে যাচাই করা · Checked with Jachai</string>
+    <string name="advice_red">Don\'t forward this.</string>
+    <string name="advice_green">Check the source before sharing.</string>
+    <string name="advice_unsure">Be careful. Check the source first.</string>
+    <string name="btn_done">Done</string>
+    <string name="btn_retry">Try again</string>
+    <string name="btn_share">Share</string>
+    <string name="share_result_footer">Checked with Jachai</string>
 
-    <string name="fallback_red_bn" translatable="false">সম্ভবত ভুয়া</string>
-    <string name="fallback_red_en" translatable="false">Likely fake</string>
-    <string name="fallback_green_bn" translatable="false">সম্ভবত আসল</string>
-    <string name="fallback_green_en" translatable="false">Likely authentic</string>
+    <string name="fallback_red">Likely fake</string>
+    <string name="fallback_green">Looks real</string>
 
-    <!-- Errors: first line Bengali, second line English -->
-    <string name="error_title_bn" translatable="false">যাচাই করা যায়নি</string>
-    <string name="error_title_en" translatable="false">Couldn\'t check this</string>
-    <string name="error_no_internet" translatable="false">ইন্টারনেট সংযোগ নেই। সংযোগ দেখে আবার চেষ্টা করুন।\nNo internet connection. Check your connection and try again.</string>
-    <string name="error_timeout" translatable="false">সার্ভার সাড়া দিতে দেরি করছে। আবার চেষ্টা করুন।\nThe server is taking too long. Please try again.</string>
-    <string name="error_server" translatable="false">সার্ভারে সমস্যা হয়েছে। একটু পরে আবার চেষ্টা করুন।\nSomething went wrong on the server. Please try again shortly.</string>
-    <string name="error_unsupported" translatable="false">এই ধরনের ফাইল যাচাই করা যায় না। ছবি, ভিডিও বা লেখা শেয়ার করুন।\nThis file type isn\'t supported. Share a photo, video or text.</string>
-    <string name="error_too_large" translatable="false">ফাইলটি অনেক বড় (সর্বোচ্চ ৫০ MB)।\nThe file is too large (50 MB max).</string>
-    <string name="error_cannot_read" translatable="false">শেয়ার করা ফাইলটি খোলা যায়নি।\nCouldn\'t open the shared file.</string>
-    <string name="error_nothing_shared" translatable="false">কিছু শেয়ার করা হয়নি।\nNothing was shared.</string>
-    <string name="error_expired" translatable="false">যাচাইয়ের মেয়াদ শেষ। আবার শেয়ার করুন।\nThis check expired. Please share again.</string>
+    <!-- Errors -->
+    <string name="error_title">Couldn\'t check this</string>
+    <string name="error_no_internet">No internet. Connect and try again.</string>
+    <string name="error_timeout">This is taking too long. Try again.</string>
+    <string name="error_server">Something went wrong. Try again soon.</string>
+    <string name="error_unsupported">Send a photo, video or text.</string>
+    <string name="error_too_large">This file is too big (50 MB max).</string>
+    <string name="error_cannot_read">Couldn\'t open this file.</string>
+    <string name="error_nothing_shared">Nothing was shared.</string>
+    <string name="error_expired">This check expired. Share it again.</string>
     <!-- Onboarding -->
     <string name="onb_step">Step %1$d of %2$d</string>
-    <string name="onb1_title">Fake news spreads fastest in family groups</string>
-    <string name="onb1_body">A forwarded message, an edited photo or an AI video can look completely real. Jachai checks it in about 10 seconds, in Bangla and English, before you share it.</string>
+    <string name="onb1_title">Fake news spreads in family groups</string>
+    <string name="onb1_body">Jachai checks a message, photo or video in about 10 seconds, before you share it.</string>
     <string name="onb2_title">Check anything you see</string>
-    <string name="onb2_body">Paste a message, choose a photo or video, or share straight from WhatsApp and Facebook. You get a clear answer (likely fake, looks real or not sure) and the reason why.</string>
+    <string name="onb2_body">Paste a message, pick a photo, or share from WhatsApp. You get a clear answer and why.</string>
     <string name="onb3_title">Free to start, private by design</string>
-    <string name="onb3_body">5 free checks every day. Try Premium free for 7 days for unlimited checks and the floating bubble. We never sell your data, and you can delete your account at any time.</string>
+    <string name="onb3_body">Start with 5 free checks a day. Premium adds unlimited checks and the floating bubble. We never sell your data.</string>
+    <!-- Onboarding scenes. The message is a real entry from the hoax database (salt-shortage). -->
+    <string name="art_forwarded">Forwarded many times</string>
+    <string name="art_hoax_text">There is a salt shortage, salt will cost 200 taka per kg, buy and stock up now</string>
+    <string name="art_known_hoax">Known hoax</string>
+    <string name="art_free_count">5</string>
+    <string name="art_free_label">free checks every day</string>
+    <string name="art_trial">Premium free for 7 days</string>
+    <string name="art_private">Delete your account any time</string>
     <string name="btn_next">Next</string>
     <string name="btn_skip">Skip</string>
     <string name="btn_have_account">I already have an account</string>
@@ -188,19 +191,21 @@
 
     <!-- Sign up, log in, codes -->
     <string name="signup_title">Create your account</string>
-    <string name="signup_body">We\'ll send a code to your phone and your email to confirm they\'re yours.</string>
-    <string name="signup_privacy_note">We use your number and email only to sign you in and send your codes. No adverts, no marketing.</string>
+    <string name="signup_body">Sign up with your mobile number or your email. We\'ll send a code to confirm it\'s yours.</string>
+    <string name="signup_with_phone">Mobile number</string>
+    <string name="signup_with_email">Email</string>
+    <string name="signup_privacy_note">We use your number or email only to sign you in and send your codes. No adverts, no marketing.</string>
     <string name="field_name">Your name</string>
     <string name="field_country">Country</string>
     <string name="field_phone">Mobile number</string>
     <string name="field_phone_help">For example 01712 345678</string>
     <string name="field_email">Email</string>
-    <string name="field_email_help">We\'ll send a code here too</string>
+    <string name="field_email_help">We\'ll send a code here</string>
     <string name="field_identifier">Mobile number or email</string>
     <string name="field_identifier_help">The one you used when you signed up</string>
     <string name="field_sms_code">Code from SMS</string>
     <string name="field_email_code">Code from email</string>
-    <string name="btn_send_codes">Send codes</string>
+    <string name="btn_send_codes">Send code</string>
     <string name="btn_send_code">Send code</string>
     <string name="btn_continue">Continue</string>
     <string name="login_title">Welcome back</string>
@@ -209,7 +214,9 @@
     <string name="otp_title_delete">Confirm it\'s you</string>
     <string name="otp_sent_sms">We sent a 6-digit code by SMS to %1$s.</string>
     <string name="otp_sent_email">We sent a 6-digit code to %1$s.</string>
-    <string name="otp_tip">Codes work for 5 minutes. If the email doesn\'t arrive, look in your spam folder.</string>
+    <string name="otp_tip">The code works for 5 minutes.</string>
+    <string name="otp_tip_email">The code works for 5 minutes. If the email doesn\'t arrive, look in your spam folder.</string>
+    <string name="err_sms_unavailable">We can\'t send text messages right now. Please sign up with your email instead.</string>
     <string name="btn_verify">Verify</string>
     <string name="btn_resend">Send a new code</string>
     <string name="btn_resend_in">Send a new code in %1$d:%2$02d</string>
@@ -273,7 +280,6 @@
     <string name="plan_sub_renew">Renew to keep unlimited checks and the bubble. Your history stays either way.</string>
     <string name="plan_title_upgrade">Jachai Premium</string>
     <string name="plan_sub_upgrade">Unlimited checks and the floating bubble, for you or for your parents.</string>
-    <string name="sandbox_badge">Test payment · no real money is taken</string>
     <string name="premium_includes">Premium includes</string>
     <string name="feature_unlimited">Unlimited checks, every day</string>
     <string name="feature_bubble">The floating bubble, to check posts in any app</string>
@@ -289,8 +295,13 @@
     <string name="price_fmt">৳%1$s</string>
     <string name="cd_plan_monthly">Premium monthly, %1$s taka for 30 days</string>
     <string name="cd_plan_yearly">Premium yearly, %1$s taka for 365 days</string>
+    <string name="plan_per_year">per year</string>
+    <string name="plan_per_month">per month</string>
+    <string name="pay_btn_fmt">Pay %1$s</string>
+    <string name="pay_methods">bKash, Nagad, Rocket or card</string>
+    <string name="cd_plan_selected">%1$s, selected</string>
     <string name="btn_continue_free">Continue free (5 checks a day)</string>
-    <string name="plan_fine_print">Paid through SSLCommerz. Premium doesn\'t renew by itself: when it ends you go back to the free plan and keep your history. On a new phone, just log in and your Premium comes with you.</string>
+    <string name="plan_fine_print">Premium doesn\'t renew by itself: when it ends you go back to the free plan and keep your history. On a new phone, just log in and your Premium comes with you.</string>
     <string name="status_trial_until">Free trial until %1$s</string>
     <string name="status_premium_until">Premium until %1$s</string>
     <string name="status_expired_on">Premium ended on %1$s</string>
@@ -310,6 +321,10 @@
     <string name="quota_unlimited">Premium: unlimited checks</string>
     <string name="banner_expired">Your Premium ended on %1$s. Renew to keep unlimited checks.</string>
     <string name="offline_banner">You\'re offline. Checking needs the internet; your history still works.</string>
+    <string name="profile_btn_upgrade">Upgrade</string>
+    <string name="profile_btn_extend">Extend</string>
+    <string name="profile_btn_renew">Renew</string>
+    <string name="profile_until">Until %1$s</string>
     <string name="btn_go_premium">Go Premium</string>
     <string name="btn_keep_premium">Add more Premium time</string>
     <string name="btn_renew">Renew Premium</string>
@@ -405,18 +420,17 @@
     <string name="cd_verdict_unsure">Result: not sure</string>
     <string name="cd_verdict_error">Couldn\'t check this</string>
     <string name="saved_on">Checked on %1$s</string>
-    <string name="btn_read_aloud" translatable="false">Read aloud · পড়ে শোনান</string>
-    <string name="btn_go_premium_both" translatable="false">Go Premium · প্রিমিয়াম নিন</string>
-    <string name="btn_sign_in_both" translatable="false">Log in · লগ ইন</string>
-    <string name="share_card_footer" translatable="false">Jachai দিয়ে যাচাই করা · Checked with Jachai</string>
-    <string name="quota_title_bn" translatable="false">আজকের ফ্রি যাচাই শেষ</string>
-    <string name="quota_title_en" translatable="false">Free checks used up</string>
-    <string name="error_signed_out" translatable="false">আপনি সাইন আউট হয়ে গেছেন। আবার লগ ইন করুন।\nYou\'ve been signed out. Please log in again.</string>
-    <string name="error_quota" translatable="false">আপনার ফ্রি যাচাই শেষ। প্রিমিয়াম নিন বা পরে আবার চেষ্টা করুন।\nYou\'ve used your free checks. Go Premium or try again later.</string>
-    <string name="error_quota_at" translatable="false">আপনার ফ্রি যাচাই শেষ। পরের ফ্রি যাচাই: %1$s।\nYou\'ve used your free checks. Next free check: %2$s.</string>
-    <string name="error_rate_limited" translatable="false">অনেক বেশি অনুরোধ। একটু পরে আবার চেষ্টা করুন।\nToo many requests. Please wait a moment and try again.</string>
-    <string name="error_bad_input" translatable="false">এটি যাচাই করা যায়নি। আরেকটু লেখা দিয়ে আবার চেষ্টা করুন।\nThis couldn\'t be checked. Add a bit more text and try again.</string>
-    <string name="error_saved_missing" translatable="false">এই যাচাইটি আর সংরক্ষিত নেই।\nThis check is no longer saved.</string>
+    <string name="btn_read_aloud">Read aloud</string>
+    <string name="btn_go_premium_both">Go Premium</string>
+    <string name="btn_sign_in_both">Log in</string>
+    <string name="share_card_footer">Checked with Jachai</string>
+    <string name="quota_title">No free checks left today</string>
+    <string name="error_signed_out">Please log in again.</string>
+    <string name="error_quota">Go Premium, or try again later.</string>
+    <string name="error_quota_at">Next free check at %1$s.</string>
+    <string name="error_rate_limited">Too many tries. Wait a minute.</string>
+    <string name="error_bad_input">Add a bit more text and try again.</string>
+    <string name="error_saved_missing">This check is no longer saved.</string>
 
     <!-- Countries for sign-up (Bangladesh first, then where most of the diaspora lives) -->
     <string-array name="country_names">
@@ -454,10 +468,10 @@
 
     <string name="privacy_body"><![CDATA[
 <p><b>Who we are.</b> Jachai helps you check whether messages, photos and videos are fake or made by AI before you forward them.</p>
-<p><b>What we store about you.</b> Your name, mobile number and email, so you can sign in and so we can send your codes. Your plan and when it ends. For each check: the time it happened, so we can count your free checks. Payments: the plan, the amount and the SSLCommerz reference. We never see or store your card or mobile-banking details.</p>
+<p><b>What we store about you.</b> Your name, mobile number and email, so you can sign in and so we can send your codes. Your plan and when it ends. For each check: the time it happened, so we can count your free checks. Payments: the plan, the amount and the payment gateway\'s reference. We never see or store your card or mobile-banking details.</p>
 <p><b>What you send to check.</b> Text, photos and videos you check are sent to our server, analysed, and deleted. They are not kept, sold or used for advertising. Your history of results is stored on your phone, not on our server.</p>
 <p><b>Your phone.</b> We use your phone’s device ID only to make sure the free trial is used once per phone.</p>
-<p><b>Who we share with.</b> The SMS and email services that deliver your codes, and SSLCommerz when you pay. Nobody else.</p>
+<p><b>Who we share with.</b> The SMS and email services that deliver your codes, and the payment gateway (SSLCommerz or shurjoPay) when you pay. Nobody else.</p>
 <p><b>Notifications.</b> Only the weekly summary and plan reminders, and you can turn each off in Settings.</p>
 <p><b>Deleting your data.</b> Go to Profile, then Delete account. We delete your name, number, email and check counts straight away. Payment records are kept for our accounts, with your name removed.</p>
 <p><b>Questions.</b> Use Contact us in Settings.</p>

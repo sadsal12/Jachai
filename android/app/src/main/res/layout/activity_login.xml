@@ -16,17 +16,12 @@
         android:paddingEnd="@dimen/page_padding"
         android:paddingBottom="32dp">
 
-        <com.google.android.material.button.MaterialButton
+        <ImageButton
             android:id="@+id/btn_back"
-            style="@style/Button.Secondary"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingStart="18dp"
-            android:paddingEnd="24dp"
-            android:text="@string/btn_back"
-            app:icon="@drawable/ic_back" />
+            style="@style/Button.Back" />
 
         <TextView
+            android:id="@+id/login_title"
             style="@style/Text.Title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

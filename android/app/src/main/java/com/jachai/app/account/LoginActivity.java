@@ -47,6 +47,8 @@ public class LoginActivity extends BaseActivity {
         progress = findViewById(R.id.progress);
 
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
+        // Hidden: hold the title 5 s to set the server (no login needed).
+        com.jachai.app.ui.SecretHold.attach(findViewById(R.id.login_title), () -> DevServerDialog.show(this));
         findViewById(R.id.btn_signup_instead).setOnClickListener(v -> {
             startActivity(new Intent(this, SignupActivity.class));
             finish();

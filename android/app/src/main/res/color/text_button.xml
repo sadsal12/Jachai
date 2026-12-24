@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text-only buttons: accent ink, muted while disabled (e.g. "Send a new code in 0:58"). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/text_muted" android:state_enabled="false" />
+    <item android:color="@color/accent_ink" />
+</selector>

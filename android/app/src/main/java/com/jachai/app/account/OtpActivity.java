@@ -36,8 +36,8 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 /**
- * Enter the 6-digit code(s). Sign-up: one by SMS (when the server can send SMS) and one by email. Log-in and
- * account deletion: one. Checks itself as soon as every code is typed; Android's keyboard can fill an SMS code.
+ * Enter the 6-digit code. Only the channel that was used is shown: SMS for a phone sign-up or log-in, email for an
+ * email one. Checks itself as soon as the code is typed; Android's keyboard can fill an SMS code.
  */
 public class OtpActivity extends BaseActivity {
     public static final String EXTRA_MODE = "mode";
@@ -150,7 +150,7 @@ public class OtpActivity extends BaseActivity {
         ApiModels.CodeSent mail = sent != null ? sent.get("email") : null;
         if (first) {
             needsSms = started.channels != null && started.channels.contains("sms");
-            needsEmail = true;
+            needsEmail = started.channels == null || started.channels.contains("email");
         }
         long resendAt = System.currentTimeMillis() + Math.max(1, started.resendAfter) * 1000L;
         if (sms != null) {
@@ -164,7 +164,8 @@ public class OtpActivity extends BaseActivity {
             emailResendAt = resendAt;
         }
         smsGroup.setVisibility(needsSms ? View.VISIBLE : View.GONE);
-        emailGroup.setVisibility(View.VISIBLE);
+        emailGroup.setVisibility(needsEmail ? View.VISIBLE : View.GONE);
+        showTip();
         showDevBanner();
         startTimers();
         (needsSms ? smsCode : emailCode).requestFocus();
@@ -191,9 +192,14 @@ public class OtpActivity extends BaseActivity {
         emailGroup.setVisibility(sms ? View.GONE : View.VISIBLE);
         // A text that never arrives is the most common sign-in problem: offer email right there.
         useEmail.setVisibility(sms && mode == MODE_LOGIN ? View.VISIBLE : View.GONE);
+        showTip();
         showDevBanner();
         startTimers();
         (sms ? smsCode : emailCode).requestFocus();
+    }
+
+    private void showTip() {
+        ((TextView) findViewById(R.id.otp_tip)).setText(needsEmail ? R.string.otp_tip_email : R.string.otp_tip);
     }
 
     private void showDevBanner() {
@@ -328,7 +334,8 @@ public class OtpActivity extends BaseActivity {
         }
         setBusy(true);
         if (mode == MODE_SIGNUP && signup != null) {
-            ApiClient.get(this).signupVerify(new ApiModels.SignupVerifyRequest(signup, needsSms ? sms : null, mail))
+            ApiClient.get(this).signupVerify(new ApiModels.SignupVerifyRequest(signup, needsSms ? sms : null,
+                    needsEmail ? mail : null))
                     .enqueue(sessionCallback);
         } else if (mode == MODE_LOGIN) {
             ApiClient.get(this).loginVerify(new ApiModels.LoginVerifyRequest(identifier, needsSms ? sms : mail))

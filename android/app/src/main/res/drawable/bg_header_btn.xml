@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#338CA8F9">
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/field_bg">
     <item>
         <shape android:shape="oval">
             <solid android:color="@color/surface" />
-            <stroke android:width="1dp" android:color="@color/outline" />
         </shape>
     </item>
 </ripple>

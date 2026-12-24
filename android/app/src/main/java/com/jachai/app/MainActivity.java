@@ -237,6 +237,7 @@ public class MainActivity extends BaseActivity {
         }
         showBubbleState(BubbleService.isRunning(), false);
         refreshAll(false);
+        recheckNav();
         Account.refresh(this, (me, error) -> {
             if (isFinishing()) return;
             if (!Account.isSignedIn(this)) {
@@ -259,6 +260,12 @@ public class MainActivity extends BaseActivity {
     protected void onPause() {
         super.onPause();
         watchNetwork(false);
+        // Don't leave the keyboard (and a hidden nav bar) behind for the screen we come back to.
+        View focus = getCurrentFocus();
+        if (focus != null) {
+            android.view.inputmethod.InputMethodManager imm = getSystemService(android.view.inputmethod.InputMethodManager.class);
+            if (imm != null) imm.hideSoftInputFromWindow(focus.getWindowToken(), 0);
+        }
     }
 
     @Override
@@ -300,11 +307,44 @@ public class MainActivity extends BaseActivity {
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, windowInsets) -> {
             androidx.core.graphics.Insets bars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
             androidx.core.graphics.Insets ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime());
-            boolean typing = windowInsets.isVisible(WindowInsetsCompat.Type.ime());
             v.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, ime.bottom));
-            nav.setVisibility(typing ? View.GONE : View.VISIBLE);
+            showNav(!windowInsets.isVisible(WindowInsetsCompat.Type.ime()));
             return WindowInsetsCompat.CONSUMED;
         });
+    }
+
+    /**
+     * The keyboard can close while another screen is on top (the paywall, the payment tab), and Android doesn't
+     * always send this window fresh insets when it comes back, which left the nav bar hidden. So whenever the
+     * window is ours again, ask what the keyboard is actually doing.
+     */
+    private void recheckNav() {
+        View root = findViewById(R.id.root);
+        if (root == null || nav == null) return;
+        root.post(() -> {
+            WindowInsetsCompat now = ViewCompat.getRootWindowInsets(root);
+            showNav(now == null || !now.isVisible(WindowInsetsCompat.Type.ime()));
+            ViewCompat.requestApplyInsets(root);
+        });
+    }
+
+    private void showNav(boolean show) {
+        if (show == (nav.getVisibility() == View.VISIBLE)) return;
+        nav.animate().cancel();
+        if (show) {
+            nav.setVisibility(View.VISIBLE);
+            nav.setAlpha(0f);
+            nav.setTranslationY(16 * getResources().getDisplayMetrics().density);
+            nav.animate().alpha(1f).translationY(0f).setDuration(200).start();
+        } else {
+            nav.setVisibility(View.GONE);
+        }
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) recheckNav();
     }
 
     private void addSteps(LinearLayout container, int... steps) {
@@ -501,7 +541,7 @@ public class MainActivity extends BaseActivity {
         findViewById(R.id.btn_paste).setVisibility(empty ? View.VISIBLE : View.GONE);
         findViewById(R.id.btn_clear).setVisibility(empty ? View.GONE : View.VISIBLE);
         // Still tappable when empty: it explains what to do instead of silently doing nothing.
-        findViewById(R.id.btn_check_text).setAlpha(empty ? 0.5f : 1f);
+        findViewById(R.id.btn_check_text).setAlpha(empty ? 0.3f : 1f);
     }
 
     // ---------------------------------------------------------------- checks
@@ -585,19 +625,19 @@ public class MainActivity extends BaseActivity {
                 ? DateFormat.getMediumDateFormat(this).format(new Date((long) (e.expiresAt * 1000))) : "";
         if (Account.isUnlimited(this) && ApiModels.Entitlement.TRIAL.equals(tier)) {
             planName.setText(R.string.plan_name_trial);
-            planDetail.setText(getString(R.string.status_trial_until, until));
-            planButton.setText(R.string.btn_go_premium);
+            planDetail.setText(getString(R.string.profile_until, until));
+            planButton.setText(R.string.profile_btn_upgrade);
         } else if (Account.isUnlimited(this)) {
             planName.setText(R.string.plan_name_premium);
-            planDetail.setText(getString(R.string.status_premium_until, until));
-            planButton.setText(R.string.btn_keep_premium);
+            planDetail.setText(getString(R.string.profile_until, until));
+            planButton.setText(R.string.profile_btn_extend);
         } else {
             planName.setText(R.string.plan_name_free);
             String line = quotaLine();
             planDetail.setText(ApiModels.Entitlement.EXPIRED.equals(tier)
                     ? getString(R.string.status_expired_on, until) + (line != null ? "\n" + line : "")
                     : line != null ? line : getString(R.string.plan_free_detail));
-            planButton.setText(ApiModels.Entitlement.EXPIRED.equals(tier) ? R.string.btn_renew : R.string.btn_go_premium);
+            planButton.setText(ApiModels.Entitlement.EXPIRED.equals(tier) ? R.string.profile_btn_renew : R.string.profile_btn_upgrade);
         }
     }
 
@@ -607,7 +647,10 @@ public class MainActivity extends BaseActivity {
         boolean any = !rows.isEmpty() || base[0] > 0;
         findViewById(R.id.profile_empty).setVisibility(any ? View.GONE : View.VISIBLE);
         findViewById(R.id.stats_group).setVisibility(any ? View.VISIBLE : View.GONE);
-        if (!any) return;
+        if (!any) {
+            showClearHistory(false);
+            return;
+        }
 
         List<StatsAggregator.Item> items = new ArrayList<>(rows.size());
         for (CheckEntity c : rows) items.add(StatsAggregator.Item.of(c));
@@ -632,7 +675,8 @@ public class MainActivity extends BaseActivity {
         legend(R.id.legend_fake, R.color.verdict_red, s.fakes, R.string.stat_fakes);
         legend(R.id.legend_real, R.color.verdict_green, s.real, R.string.stat_real);
         legend(R.id.legend_unsure, R.color.verdict_neutral, s.unsure, R.string.stat_unsure);
-        findViewById(R.id.legend_unsure).setVisibility(s.unsure > 0 ? View.VISIBLE : View.INVISIBLE);
+        // GONE, not INVISIBLE: a hidden column still squeezed the others and wrapped its label letter by letter.
+        findViewById(R.id.legend_unsure).setVisibility(s.unsure > 0 ? View.VISIBLE : View.GONE);
         ((TextView) findViewById(R.id.kind_breakdown)).setText(getString(R.string.kind_breakdown, s.text, s.photo, s.video));
 
         String[] labels = new String[s.buckets.length];
@@ -679,11 +723,12 @@ public class MainActivity extends BaseActivity {
         LinearLayout list = findViewById(R.id.recent_list);
         list.removeAllViews();
         findViewById(R.id.recent_empty).setVisibility(rows.isEmpty() ? View.VISIBLE : View.GONE);
-        findViewById(R.id.btn_clear_history).setVisibility(rows.isEmpty() ? View.GONE : View.VISIBLE);
+        showClearHistory(!rows.isEmpty());
         LayoutInflater inflater = LayoutInflater.from(this);
         long now = System.currentTimeMillis();
         for (int i = rows.size() - 1, shown = 0; i >= 0 && shown < RECENT_ROWS; i--, shown++) {
             CheckEntity c = rows.get(i);
+            if (shown > 0) inflater.inflate(R.layout.item_divider, list, true);
             View row = inflater.inflate(R.layout.item_recent, list, false);
             ImageView icon = row.findViewById(R.id.recent_icon);
             boolean unsure = CheckEntity.UNSURE.equals(c.verdict);
@@ -715,6 +760,11 @@ public class MainActivity extends BaseActivity {
             list.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT));
         }
+    }
+
+    private void showClearHistory(boolean show) {
+        findViewById(R.id.btn_clear_history).setVisibility(show ? View.VISIBLE : View.GONE);
+        findViewById(R.id.divider_clear_history).setVisibility(show ? View.VISIBLE : View.GONE);
     }
 
     private static void setWeight(View v, int weight) {

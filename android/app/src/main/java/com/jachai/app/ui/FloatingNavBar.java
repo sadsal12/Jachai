@@ -61,7 +61,7 @@ public class FloatingNavBar extends LinearLayout {
         setWillNotDraw(false);
         int pad = dp(8);
         setPadding(pad, pad, pad, pad);
-        pillPaint.setColor(ContextCompat.getColor(context, R.color.accent));
+        pillPaint.setColor(ContextCompat.getColor(context, R.color.ink));
     }
 
     public void setOnTabSelectedListener(OnTabSelectedListener listener) {
@@ -174,7 +174,7 @@ public class FloatingNavBar extends LinearLayout {
     private void styleItem(LinearLayout item, boolean active, boolean animate) {
         ImageView icon = (ImageView) item.getChildAt(0);
         TextView label = (TextView) item.getChildAt(1);
-        int fg = ContextCompat.getColor(getContext(), active ? R.color.on_accent : R.color.text_muted);
+        int fg = ContextCompat.getColor(getContext(), active ? R.color.on_ink : R.color.text_muted);
         icon.setImageTintList(ColorStateList.valueOf(fg));
         label.setTextColor(fg);
         label.setVisibility(active ? VISIBLE : GONE);

@@ -56,14 +56,14 @@ public final class ApiClient {
         return service;
     }
 
-    /** Release builds always use the built-in server; only debug builds honour the Settings override. */
+    /** The saved server (Settings in debug builds, or the hidden developer menu in any build), else the built-in one. */
     public static String getBaseUrl(Context context) {
-        String saved = BuildConfig.DEBUG ? prefs(context).getString(KEY_BASE_URL, null) : null;
+        String saved = prefs(context).getString(KEY_BASE_URL, null);
         String url = normalize(saved != null ? saved : BuildConfig.API_BASE_URL);
         return url != null ? url : BuildConfig.API_BASE_URL;
     }
 
-    /** Debug builds only. Returns false if the URL is not valid. Empty string resets to the build default. */
+    /** Returns false if the URL is not valid. Empty string resets to the build default. */
     public static boolean setBaseUrl(Context context, String raw) {
         if (raw == null || raw.trim().isEmpty()) {
             prefs(context).edit().remove(KEY_BASE_URL).apply();

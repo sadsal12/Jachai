@@ -26,8 +26,8 @@ Base URL: the deployed HTTPS URL (Railway/Render). Never `localhost` in a build 
   "label": "AI_GENERATED",          // AI_GENERATED | LIKELY_AUTHENTIC | KNOWN_HOAX | NO_KNOWN_MATCH
   "confidence": 0.87,               // confidence in the shown verdict, 0–1
   "fake_probability": 0.87,         // raw visual score (null for text)
-  "title":       { "en": "Likely fake / AI-generated", "bn": "সম্ভবত ভুয়া / এআই-তৈরি" },
-  "explanation": { "en": "…", "bn": "…" },
+  "title":       { "en": "Likely fake", "bn": "সম্ভবত ভুয়া" },   // the app shows only its own language
+  "explanation": { "en": "Signs of AI or editing found in this photo.", "bn": "এই ছবিতে এআই বা এডিটের লক্ষণ পাওয়া গেছে।" },
   "engine": "model",                // model | heuristic | fallback | hoax_db | override | mock
   "frames_analyzed": null,          // int for video
   "matched_claim": null,            // { id, claim_en, claim_bn, similarity } for KNOWN_HOAX
@@ -80,9 +80,9 @@ Every error is `{"detail": {"code": "...", ...}}`. The app maps `code` to a sent
 
 | Endpoint | Body | Returns |
 |---|---|---|
-| `POST /auth/signup/start` | `{name, phone, email, country}` (`country` = calling code, e.g. `"880"`) | `{phone, email, channels, sent: {email: CodeSent, sms?: CodeSent}, expires_in, resend_after}` |
+| `POST /auth/signup/start` | `{name, phone?, email?, country}`: a phone **or** an email (the app sends one); `country` = calling code, e.g. `"880"` | `{phone, email, channels, sent: {email?: CodeSent, sms?: CodeSent}, expires_in, resend_after}`. Only the given contact gets a code. Neither given: `400 missing_contact`. Phone only and no SMS: `503 channel_unavailable`. |
 | `POST /auth/signup/resend?channel=sms\|email` | same as start | `{sent: {<channel>: CodeSent}, expires_in, resend_after}` |
-| `POST /auth/signup/verify` | `{name, phone, email, country, email_code, sms_code?}` | `{token, user}`. `sms_code` is needed only when an SMS was sent. Both codes are checked before either is used up. |
+| `POST /auth/signup/verify` | `{name, phone?, email?, country, email_code?, sms_code?}` | `{token, user}`. `email_code` for an email sign-up, `sms_code` for a phone one (with both contacts, `sms_code` only if an SMS was sent). All codes are checked before any is used up. The user's `phone` or `email` may be `null`. |
 | `POST /auth/login/start` | `{identifier, channel?}` (phone or email; `channel` `sms`/`email`) | `CodeSent + {expires_in, resend_after}`. Falls back to email when SMS isn't set up. |
 | `POST /auth/login/verify` | `{identifier, code}` | `{token, user}` |
 | `POST /auth/logout` | | `{status: "ok"}` and the session is revoked |
@@ -112,22 +112,27 @@ Every error is `{"detail": {"code": "...", ...}}`. The app maps `code` to a sent
   "checks_left": 3,            // null when unlimited
   "next_free_at": 1765900000,  // when the oldest counted check leaves the window; null if checks are left
   "trial_available": false,    // false once this account OR this phone has had a trial
-  "sandbox": true,             // payments go to the SSLCommerz sandbox
+  "sandbox": true,             // payments go to the active gateway's sandbox (no real money)
   "server_time": 1765813600
 }
 ```
 
-## Payments (`/pay`, SSLCommerz)
+## Payments (`/pay`, SSLCommerz or shurjoPay)
+
+`PAYMENT_PROVIDER` picks the gateway. The app doesn't need to know which one: it opens `gateway_url` and then asks
+`/pay/status`.
 
 | Endpoint | Body | Returns |
 |---|---|---|
-| `GET /pay/plans` | | `{currency: "BDT", sandbox, configured, plans: [{id: "monthly", amount: 149, days: 30}, {id: "yearly", amount: 1200, days: 365}]}` |
+| `GET /pay/plans` | | `{currency: "BDT", sandbox, configured, provider, plans: [{id: "monthly", amount: 149, days: 30}, {id: "yearly", amount: 1200, days: 365}]}` |
 | `POST /pay/init` | `{plan: "monthly" \| "yearly"}` | `{tran_id, gateway_url, amount, currency, sandbox}`; open `gateway_url` in a browser tab |
 | `GET /pay/status/{tran_id}` | | `{payment, entitlement}`; the app trusts this, never the redirect |
 | `POST /pay/success`, `/pay/fail`, `/pay/cancel` | SSLCommerz form | HTML page that sends the browser to `jachai://pay/result?status=…&tran_id=…` |
 | `POST /pay/ipn` | SSLCommerz form | Server-to-server confirmation |
+| `GET /pay/sp/return`, `/pay/sp/cancel` | `?order_id=` (shurjoPay) | Same HTML return page, after asking shurjoPay's verification API |
 
-A payment counts only after the SSLCommerz validator says `VALID`/`VALIDATED` with the same `tran_id`, currency
-and amount. Settling is idempotent (a repeated IPN or redirect changes nothing), and renewing early adds the new
+A payment counts only after the gateway's own API confirms it: the SSLCommerz validator says `VALID`/`VALIDATED`,
+or shurjoPay's verification says `sp_code` `1000`, with the same `tran_id`, currency and amount. shurjoPay has no
+server-to-server notice, so `/pay/status` asks shurjoPay again while a payment is still pending. Settling is idempotent (a repeated IPN or redirect changes nothing), and renewing early adds the new
 days on top of the time left. Premium is prepaid and never renews by itself.
 

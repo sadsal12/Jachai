@@ -33,7 +33,7 @@ def status(user_id: int, device_id: Optional[str] = None) -> dict:
         "checks_left": None,
         "next_free_at": None,
         "trial_available": trial_available(user_id, device_id),
-        "sandbox": config.SSLCZ_SANDBOX,
+        "sandbox": config.payment_sandbox(),
         "server_time": now,
     }
     if not out["unlimited"]:
@@ -118,9 +118,11 @@ def choose_plan(body: PlanChoice, caller: Caller = Depends(require_user)):
 
 @router.post("/me/delete/start")
 def delete_start(caller: Caller = Depends(require_user)):
-    """Sends a confirmation code before an account is deleted (to email: always configured)."""
+    """Sends a confirmation code before an account is deleted (to email when the account has one)."""
     u = caller.user
-    channel = "email" if auth.can_send("email") else "sms"
+    channel = auth.user_channel(u, "email")
+    if channel is None:
+        auth.fail(503, "signup_unavailable")
     return {**auth.issue_code(u["email"] if channel == "email" else u["phone"], channel, "delete"),
             "expires_in": config.OTP_TTL_S}
 
@@ -132,7 +134,7 @@ class DeleteConfirm(BaseModel):
 @router.post("/me/delete")
 def delete_account(body: DeleteConfirm, caller: Caller = Depends(require_user)):
     u = caller.user
-    auth.check_code([u["email"], u["phone"]], "delete", body.code)
+    auth.check_code(auth.contacts(u), "delete", body.code)
     with db.tx() as c:
         uid = caller.id
         c.execute("UPDATE users SET name=NULL, phone=NULL, email=NULL, deleted_at=? WHERE id=?", (db.now(), uid))

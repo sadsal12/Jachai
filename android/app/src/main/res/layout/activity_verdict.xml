@@ -31,17 +31,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
-            android:text="@string/loading_title_bn"
+            android:text="@string/loading_title"
             android:textColor="@android:color/white"
             android:textSize="28sp"
             android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/loading_title_en"
-            android:textColor="@color/on_verdict_secondary"
-            android:textSize="20sp" />
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:layout_width="180dp"
@@ -59,10 +52,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:gravity="center"
-            android:minLines="2"
             android:textColor="@color/on_verdict_secondary"
-            android:textSize="17sp"
-            tools:text="পরিচিত গুজবের সাথে মেলানো হচ্ছে…\nChecking against known hoaxes…" />
+            android:textSize="18sp"
+            tools:text="Comparing with known hoaxes" />
     </LinearLayout>
 
     <!-- Result / error -->
@@ -112,8 +104,9 @@
                         android:padding="14dp"
                         tools:src="@drawable/ic_verdict_fake" />
 
+                    <!-- The verdict in the app's language only -->
                     <TextView
-                        android:id="@+id/verdict_title_bn"
+                        android:id="@+id/verdict_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="20dp"
@@ -121,18 +114,7 @@
                         android:textColor="@android:color/white"
                         android:textSize="34sp"
                         android:textStyle="bold"
-                        tools:text="সম্ভবত ভুয়া / এআই-তৈরি" />
-
-                    <TextView
-                        android:id="@+id/verdict_title_en"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:gravity="center"
-                        android:textColor="@color/on_verdict_secondary"
-                        android:textSize="22sp"
-                        android:textStyle="bold"
-                        tools:text="Likely fake / AI-generated" />
+                        tools:text="Likely fake" />
                 </LinearLayout>
 
                 <!-- How sure: words first, number second -->
@@ -144,16 +126,9 @@
                     android:layout_marginEnd="20dp"
                     android:elevation="6dp">
 
-                    <TextView
-                        style="@style/Text.Muted"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/how_sure" />
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
@@ -165,7 +140,7 @@
                             android:textColor="@color/text_primary"
                             android:textSize="21sp"
                             android:textStyle="bold"
-                            tools:text="খুবই নিশ্চিত · Very sure" />
+                            tools:text="Very sure" />
 
                         <TextView
                             android:id="@+id/confidence_label"
@@ -201,30 +176,20 @@
                         android:id="@+id/advice_icon"
                         android:layout_width="32dp"
                         android:layout_height="32dp"
+                        android:layout_gravity="center_vertical"
                         android:importantForAccessibility="no"
                         tools:src="@drawable/ic_warning" />
 
-                    <LinearLayout
+                    <!-- One line of advice, no heading -->
+                    <TextView
+                        android:id="@+id/advice"
+                        style="@style/Text.Heading"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
                         android:layout_marginStart="14dp"
                         android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            style="@style/Text.Heading"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/advice_title" />
-
-                        <TextView
-                            android:id="@+id/advice"
-                            style="@style/Text.Body"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            tools:text="এটি ফরোয়ার্ড করবেন না।\nDon't forward this." />
-                    </LinearLayout>
+                        tools:text="Don't forward this." />
                 </LinearLayout>
 
                 <!-- Why -->
@@ -235,28 +200,13 @@
                     android:layout_marginTop="14dp"
                     android:layout_marginEnd="20dp">
 
+                    <!-- The reason, in the app's language only, no heading -->
                     <TextView
-                        android:id="@+id/why_title"
-                        style="@style/Text.Heading"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/why_title" />
-
-                    <TextView
-                        android:id="@+id/explanation_bn"
+                        android:id="@+id/explanation"
                         style="@style/Text.Body"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        tools:text="এই ছবিতে এআই দিয়ে তৈরি বা কারসাজির লক্ষণ পাওয়া গেছে।" />
-
-                    <TextView
-                        android:id="@+id/explanation_en"
-                        style="@style/Text.Muted"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        tools:text="Signs of AI generation or manipulation were found in this image." />
+                        tools:text="Signs of AI or editing found in this photo." />
 
                     <TextView
                         android:id="@+id/detail"

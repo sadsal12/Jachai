@@ -286,3 +286,56 @@ Before each system prompt (overlay, screen capture, notifications, SMS read), a 
   - The bubble is smaller and still easy to tap.
   - Charts fit at 360dp width.
 - **Search the release resources** for "coming soon", "Guest", "YOUR-", "lorem" and "mock": no matches.
+
+---
+
+## Addendum (17 Dec 2026): shurjoPay sandbox as a second gateway
+
+**Why:** `sandbox.sslcommerz.com` and `developer.sslcommerz.com` (103.26.139.87) stopped answering on ports 80 and 443,
+both from Bangladesh and from abroad, so no sandbox store could be registered or tested. Approved by the owner on
+17 Dec 2026.
+
+**What changed**
+- `PAYMENT_PROVIDER=shurjopay|sslcommerz` (default `sslcommerz`) picks the gateway; SSLCommerz code is unchanged.
+- shurjoPay flow in `app/payments.py`: `get_token` → `secret-pay` (customer `order_id` = our `tran_id`) →
+  browser checkout (bKash, Nagad, Rocket, cards, banking) → `GET /pay/sp/return|cancel?order_id=` →
+  `verification` must say `sp_code` 1000 with the same order, currency and amount → Premium extended once.
+- shurjoPay has no IPN, so `GET /pay/status/{tran_id}` re-verifies a pending shurjoPay order.
+- `payments.val_id` stores `sp:<shurjoPay order id>`; SSLCommerz callbacks ignore those rows so a forged callback
+  can't overwrite the reference.
+- App copy (fine print, privacy policy, both languages) names "the payment gateway" instead of SSLCommerz only.
+
+**Verification:** `tests/test_payments_shurjopay.py` (paid once, tampered amount/currency/order, forged order,
+unfinished, declined, cancel-can't-undo-payment, outage, status re-check). Live run against
+`sandbox.shurjopayment.com` with the shared sandbox login: session created, cancel path verified. Still to do on the
+emulator: one paid, one failed and one cancelled checkout.
+
+## Addendum: UI refresh (Dec 2026)
+
+Approved by the user ("make it look slick like an Apple app... go ahead").
+
+- Palette: neutral grouped surfaces (#F2F2F7 / #0E0E0F), black "ink" primary buttons, one blue accent (#8CA8F9 dot, #3557D6 for text on light).
+- Onboarding: three illustrated scenes (forwarded hoax message, photo check, dark free-checks pass), swipeable, shorter copy.
+- Plan screen: dark "Premium includes" pass, yearly/monthly radio options, single "Pay" button; sandbox badge removed.
+- Profile: centered header, compact plan row, one insights card, grouped Account and danger sections.
+- Floating nav: re-checked on resume and window focus, keyboard hidden on pause, so returning from checkout can't leave it hidden.
+- Direction from the unslop skill by @heydamir (CC BY 4.0).
+
+## Addendum: sign up with a phone or an email (Dec 2026)
+
+Requested by the user: show only the chosen contact and only its code.
+
+- Backend: `/auth/signup/*` accepts a phone, an email, or both; only the given ones get a code. Login, deletion and payments handle accounts with one contact (gateways get placeholder details for the missing one).
+- App: a Mobile number / Email switch on sign-up; the code screen shows only the matching code and tip.
+
+## Addendum: hidden developer server menu (Dec 2026)
+
+Approved by the user. Hold the headline on the first screen or Log in for 5 s to open *Developer settings* and set,
+test or reset the server address without logging in. Works in release builds too, without a PIN (user's choice); release
+builds now honour the saved address. Dialogs use the plain surface colour (no primary tint).
+
+## Addendum: one language on the check screens (Dec 2026)
+
+Approved wording (user). The checking and result screens, with their errors and limit messages, show only the app's
+language, without card headings. Server titles and "Why" texts are shorter (`explain.py`, `jobs.py`); the API still
+sends both `en` and `bn`. The duplicate known-hoax claim box is dropped, because the "Why" line quotes it.

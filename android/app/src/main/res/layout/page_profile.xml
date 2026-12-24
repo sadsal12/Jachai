@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Profile: who you are and your plan, then Insights (week / month / all time), recent checks, account actions. -->
+<!-- Profile, as grouped sections: who you are, your plan, Insights (week / month / all time), recent checks, then
+     account actions. Every card is full width with the same radius and padding; 12dp between cards in a section,
+     32dp between sections. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     style="@style/Page">
@@ -12,125 +14,122 @@
         android:paddingTop="8dp"
         android:paddingEnd="@dimen/page_padding">
 
-        <!-- Account + plan -->
-        <LinearLayout style="@style/Card">
+        <!-- Who you are -->
+        <TextView
+            android:id="@+id/avatar"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_circle"
+            android:backgroundTint="@color/ink"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:textColor="@color/on_ink"
+            android:textSize="32sp" />
+
+        <TextView
+            android:id="@+id/profile_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:accessibilityHeading="true"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:textColor="@color/text_primary"
+            android:textSize="24sp" />
+
+        <TextView
+            android:id="@+id/profile_contact"
+            style="@style/Text.Muted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center" />
+
+        <!-- Plan -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_marginTop="24dp"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:baselineAligned="false"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_weight="1"
+                android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/avatar"
-                    android:layout_width="64dp"
-                    android:layout_height="64dp"
-                    android:background="@drawable/bg_circle"
-                    android:backgroundTint="@color/accent_soft"
-                    android:gravity="center"
-                    android:importantForAccessibility="no"
-                    android:textColor="@color/text_primary"
-                    android:textSize="28sp"
-                    android:textStyle="bold" />
+                    android:id="@+id/plan_name"
+                    style="@style/Text.Heading"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
 
-                <LinearLayout
-                    android:layout_width="0dp"
+                <TextView
+                    android:id="@+id/plan_detail"
+                    style="@style/Text.Muted"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/profile_name"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:accessibilityHeading="true"
-                        android:textColor="@color/text_primary"
-                        android:textSize="24sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/profile_contact"
-                        style="@style/Text.Muted"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp" />
-                </LinearLayout>
+                    android:layout_marginTop="4dp" />
             </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="16dp"
-                android:background="@color/outline" />
-
-            <TextView
-                android:id="@+id/plan_name"
-                style="@style/Text.Heading"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-
-            <TextView
-                android:id="@+id/plan_detail"
-                style="@style/Text.Body"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_plan"
                 style="@style/Button.Primary"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp" />
+                android:layout_marginStart="16dp"
+                android:minHeight="48dp"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:textSize="16sp"
+                app:cornerRadius="24dp" />
         </LinearLayout>
 
-        <!-- Before the first check: one friendly card instead of rows of zeros -->
+        <!-- Before the first check: one quiet card instead of rows of zeros -->
         <LinearLayout
             android:id="@+id/profile_empty"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:background="@drawable/bg_card_soft"
+            style="@style/Card"
+            android:layout_marginTop="12dp"
             android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:padding="24dp"
+            android:paddingTop="28dp"
+            android:paddingBottom="24dp"
             android:visibility="gone">
 
             <ImageView
-                android:layout_width="64dp"
-                android:layout_height="64dp"
-                android:background="@drawable/bg_circle"
-                android:backgroundTint="@color/surface"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
                 android:importantForAccessibility="no"
-                android:padding="16dp"
-                android:src="@drawable/ic_history" />
+                android:src="@drawable/ic_history"
+                app:tint="@color/text_muted" />
 
             <TextView
                 style="@style/Text.Heading"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="12dp"
                 android:text="@string/profile_empty_title" />
 
             <TextView
-                style="@style/Text.Body"
+                style="@style/Text.Muted"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="4dp"
                 android:gravity="center"
                 android:text="@string/profile_empty_body" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_first_check"
-                style="@style/Button.Primary"
-                android:layout_width="match_parent"
+                style="@style/Button.Secondary"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="@string/btn_first_check"
-                app:icon="@drawable/ic_shield_check" />
+                android:layout_marginTop="20dp"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:text="@string/btn_first_check" />
         </LinearLayout>
 
         <!-- Insights -->
@@ -182,138 +181,130 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp">
 
+                <!-- One card: the count and its split, then the chart under a hairline -->
                 <LinearLayout
                     android:id="@+id/insights_body"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    style="@style/Card">
 
-                    <LinearLayout style="@style/Card">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:baselineAligned="true"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:id="@+id/stat_checks"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textColor="@color/text_primary"
-                                android:textSize="48sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/stat_checks_label"
-                                style="@style/Text.Muted"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="12dp"
-                                android:layout_weight="1"
-                                android:textSize="18sp" />
-                        </LinearLayout>
-
-                        <!-- Fake / real / unsure, as one bar -->
-                        <LinearLayout
-                            android:id="@+id/split_bar"
-                            android:layout_width="match_parent"
-                            android:layout_height="16dp"
-                            android:layout_marginTop="14dp"
-                            android:background="@drawable/bg_track"
-                            android:importantForAccessibility="no"
-                            android:orientation="horizontal">
-
-                            <View
-                                android:id="@+id/split_fake"
-                                android:layout_width="0dp"
-                                android:layout_height="match_parent"
-                                android:background="@color/verdict_red" />
-
-                            <View
-                                android:id="@+id/split_unsure"
-                                android:layout_width="0dp"
-                                android:layout_height="match_parent"
-                                android:background="@color/verdict_neutral" />
-
-                            <View
-                                android:id="@+id/split_real"
-                                android:layout_width="0dp"
-                                android:layout_height="match_parent"
-                                android:background="@color/verdict_green" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="18dp"
-                            android:baselineAligned="false"
-                            android:orientation="horizontal">
-
-                            <include
-                                android:id="@+id/legend_fake"
-                                layout="@layout/item_legend"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1" />
-
-                            <include
-                                android:id="@+id/legend_real"
-                                layout="@layout/item_legend"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1" />
-
-                            <include
-                                android:id="@+id/legend_unsure"
-                                layout="@layout/item_legend"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1" />
-                        </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="true"
+                        android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/kind_breakdown"
-                            style="@style/Text.Muted"
-                            android:layout_width="match_parent"
+                            android:id="@+id/stat_checks"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="14dp" />
+                            android:fontFamily="sans-serif-medium"
+                            android:fontFeatureSettings="tnum"
+                            android:textColor="@color/text_primary"
+                            android:textSize="44sp" />
+
+                        <TextView
+                            android:id="@+id/stat_checks_label"
+                            style="@style/Text.Muted"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1" />
+                    </LinearLayout>
+
+                    <!-- Fake / real / unsure, as one bar -->
+                    <LinearLayout
+                        android:id="@+id/split_bar"
+                        android:layout_width="match_parent"
+                        android:layout_height="8dp"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/bg_track"
+                        android:importantForAccessibility="no"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:id="@+id/split_fake"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:background="@color/verdict_red" />
+
+                        <View
+                            android:id="@+id/split_unsure"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:background="@color/verdict_neutral" />
+
+                        <View
+                            android:id="@+id/split_real"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:background="@color/verdict_green" />
                     </LinearLayout>
 
                     <LinearLayout
-                        style="@style/Card"
-                        android:layout_marginTop="12dp"
-                        android:paddingTop="16dp"
-                        android:paddingBottom="12dp">
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
 
-                        <TextView
-                            android:id="@+id/chart_title"
-                            style="@style/Text.Muted"
-                            android:layout_width="wrap_content"
+                        <include
+                            android:id="@+id/legend_fake"
+                            layout="@layout/item_legend"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginBottom="8dp"
-                            android:textStyle="bold" />
+                            android:layout_weight="1" />
 
-                        <com.jachai.app.ui.LineChart
-                            android:id="@+id/chart"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content" />
+                        <include
+                            android:id="@+id/legend_real"
+                            layout="@layout/item_legend"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1" />
+
+                        <include
+                            android:id="@+id/legend_unsure"
+                            layout="@layout/item_legend"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1" />
                     </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/kind_breakdown"
+                        style="@style/Text.Muted"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="20dp"
+                        android:background="@color/outline" />
+
+                    <TextView
+                        android:id="@+id/chart_title"
+                        style="@style/Text.Muted"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="8dp"
+                        android:fontFamily="sans-serif-medium" />
+
+                    <com.jachai.app.ui.LineChart
+                        android:id="@+id/chart"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
                 </LinearLayout>
 
                 <!-- Free plan: month and all-time are a Premium view -->
                 <LinearLayout
                     android:id="@+id/insights_locked"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    style="@style/Card"
                     android:layout_gravity="center"
                     android:layout_marginStart="16dp"
                     android:layout_marginEnd="16dp"
-                    android:background="@drawable/bg_card"
-                    android:elevation="6dp"
+                    android:elevation="8dp"
                     android:gravity="center_horizontal"
-                    android:orientation="vertical"
-                    android:padding="20dp"
                     android:visibility="gone">
 
                     <TextView
@@ -324,10 +315,10 @@
                         android:text="@string/insights_locked_title" />
 
                     <TextView
-                        style="@style/Text.Body"
+                        style="@style/Text.Muted"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_marginTop="4dp"
                         android:gravity="center"
                         android:text="@string/insights_locked_body" />
 
@@ -336,7 +327,7 @@
                         style="@style/Button.Primary"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
+                        android:layout_marginTop="16dp"
                         android:text="@string/btn_see_premium" />
                 </LinearLayout>
             </FrameLayout>
@@ -346,10 +337,7 @@
                 android:accessibilityHeading="true"
                 android:text="@string/profile_recent" />
 
-            <LinearLayout
-                style="@style/Card"
-                android:paddingTop="12dp"
-                android:paddingBottom="12dp">
+            <LinearLayout style="@style/Card.Group">
 
                 <LinearLayout
                     android:id="@+id/recent_list"
@@ -363,80 +351,98 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="48dp"
+                    android:minHeight="60dp"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
                     android:text="@string/recent_empty" />
             </LinearLayout>
 
             <TextView
-                style="@style/Text.Muted"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:layout_marginTop="10dp"
+                style="@style/Text.Footer"
                 android:text="@string/stats_private" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_clear_history"
-                style="@style/Button.Text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/btn_clear_history" />
         </LinearLayout>
 
-        <!-- The one place the app suggests sharing itself -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:background="@drawable/bg_card_soft"
-            android:orientation="vertical"
-            android:padding="20dp">
-
-            <TextView
-                style="@style/Text.Heading"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/share_card_title" />
-
-            <TextView
-                style="@style/Text.Body"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="@string/share_card_body" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_share_app"
-                style="@style/Button.Secondary"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:paddingStart="22dp"
-                android:paddingEnd="24dp"
-                android:text="@string/btn_share_app"
-                app:icon="@drawable/ic_share" />
-        </LinearLayout>
-
-        <!-- Account actions -->
+        <!-- Account -->
         <TextView
             style="@style/Text.Section"
             android:accessibilityHeading="true"
             android:text="@string/section_account" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_logout"
-            style="@style/Button.Secondary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_logout" />
+        <LinearLayout style="@style/Card.Group">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_delete_account"
-            style="@style/Button.Text"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/btn_delete_account"
-            android:textColor="@color/status_bad" />
+            <LinearLayout
+                android:id="@+id/btn_share_app"
+                style="@style/Row">
+
+                <ImageView
+                    style="@style/Row.Icon"
+                    android:src="@drawable/ic_share" />
+
+                <TextView
+                    style="@style/Row.Label"
+                    android:text="@string/btn_share_app" />
+
+                <ImageView style="@style/Row.Chevron" />
+            </LinearLayout>
+
+            <View style="@style/Divider" />
+
+            <LinearLayout
+                android:id="@+id/btn_logout"
+                style="@style/Row">
+
+                <ImageView
+                    style="@style/Row.Icon"
+                    android:src="@drawable/ic_logout" />
+
+                <TextView
+                    style="@style/Row.Label"
+                    android:text="@string/btn_logout" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            style="@style/Text.Footer"
+            android:text="@string/share_card_body" />
+
+        <!-- Things that remove data: their own card, in red -->
+        <LinearLayout
+            style="@style/Card.Group"
+            android:layout_marginTop="32dp">
+
+            <LinearLayout
+                android:id="@+id/btn_clear_history"
+                style="@style/Row">
+
+                <ImageView
+                    style="@style/Row.Icon"
+                    android:src="@drawable/ic_history"
+                    app:tint="@color/status_bad" />
+
+                <TextView
+                    style="@style/Row.Label"
+                    android:text="@string/btn_clear_history"
+                    android:textColor="@color/status_bad" />
+            </LinearLayout>
+
+            <View
+                android:id="@+id/divider_clear_history"
+                style="@style/Divider" />
+
+            <LinearLayout
+                android:id="@+id/btn_delete_account"
+                style="@style/Row">
+
+                <ImageView
+                    style="@style/Row.Icon"
+                    android:src="@drawable/ic_delete"
+                    app:tint="@color/status_bad" />
+
+                <TextView
+                    style="@style/Row.Label"
+                    android:text="@string/btn_delete_account"
+                    android:textColor="@color/status_bad" />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

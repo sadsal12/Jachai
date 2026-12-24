@@ -107,6 +107,7 @@ public final class ApiError {
                 return c.getResources().getQuantityString(R.plurals.err_wait_seconds, (int) s, (int) s);
             case "delivery_failed": return c.getString(R.string.err_delivery);
             case "signup_unavailable": return c.getString(R.string.err_signup_unavailable);
+            case "channel_unavailable": return c.getString(R.string.err_sms_unavailable);
             case "trial_used": return c.getString(R.string.err_trial_used);
             case "already_premium": return c.getString(R.string.err_already_premium);
             case "payments_unavailable": case "gateway_unavailable": return c.getString(R.string.err_payments);

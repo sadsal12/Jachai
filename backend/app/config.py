@@ -81,8 +81,23 @@ SMTP_FROM = os.getenv("SMTP_FROM", "")
 SSLCZ_STORE_ID = os.getenv("SSLCZ_STORE_ID", "")
 SSLCZ_STORE_PASS = os.getenv("SSLCZ_STORE_PASS", "")
 SSLCZ_SANDBOX = _bool("SSLCZ_SANDBOX", True)
-PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", "").rstrip("/")  # where SSLCommerz posts back to us
+PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", "").rstrip("/")  # where the gateway sends the browser back to us
 APP_RETURN_URL = os.getenv("APP_RETURN_URL", "jachai://pay/result")
+
+# Which gateway /pay/init uses: sslcommerz | shurjopay
+PAYMENT_PROVIDER = os.getenv("PAYMENT_PROVIDER", "sslcommerz").strip().lower()
+
+# shurjoPay (sandbox by default). The public sandbox login is in shurjoPay's integration guide; live credentials
+# and the order prefix come from shurjoPay after onboarding.
+SP_USERNAME = os.getenv("SP_USERNAME", "")
+SP_PASSWORD = os.getenv("SP_PASSWORD", "")
+SP_PREFIX = os.getenv("SP_PREFIX", "")
+SP_SANDBOX = _bool("SP_SANDBOX", True)
+
+
+def payment_sandbox() -> bool:
+    """True when the active gateway moves no real money."""
+    return SP_SANDBOX if PAYMENT_PROVIDER == "shurjopay" else SSLCZ_SANDBOX
 
 # Misc hardening
 DOCS_ADMIN_TOKEN = os.getenv("DOCS_ADMIN_TOKEN", "")
@@ -94,6 +109,8 @@ def check_startup() -> list[str]:
     """Problems that must stop a production server. Development only logs them."""
     problems = []
     if APP_ENV == "production":
+        if PAYMENT_PROVIDER not in ("sslcommerz", "shurjopay"):
+            problems.append(f"PAYMENT_PROVIDER must be sslcommerz or shurjopay, not {PAYMENT_PROVIDER!r}")
         if OTP_DEV_ECHO:
             problems.append("OTP_DEV_ECHO must be off in production")
         if not OTP_SECRET:

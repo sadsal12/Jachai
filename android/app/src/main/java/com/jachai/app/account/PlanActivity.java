@@ -40,7 +40,7 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 /**
- * Choose a plan at sign-up, and the paywall everywhere else. Premium is bought on the SSLCommerz page (a browser
+ * Choose a plan at sign-up, and the paywall everywhere else. Premium is bought on the payment gateway page (a browser
  * tab); its result comes back through PayReturnActivity, and is always confirmed by asking our server.
  */
 public class PlanActivity extends BaseActivity {
@@ -54,12 +54,15 @@ public class PlanActivity extends BaseActivity {
     static final double PRICE_MONTHLY = 149, PRICE_YEARLY = 1200;
 
     private int reason;
-    private TextView title, subtitle, status, resultText, sandbox;
-    private View resultCard, progress, trialNote, featuresHeading, features;
+    private static final String STATE_CHOSEN = "chosen";
+
+    private TextView title, subtitle, status, resultText;
+    private View resultCard, progress, trialNote, featuresHeading, features, payMethods;
     private ImageView resultIcon;
-    private MaterialButton trial, free, done;
+    private MaterialButton trial, free, done, buy;
     private View monthly, yearly;
     private boolean busy;
+    private String chosen = "yearly";
 
     public static Intent intent(Context c, int reason) {
         return new Intent(c, PlanActivity.class).putExtra(EXTRA_REASON, reason);
@@ -76,7 +79,8 @@ public class PlanActivity extends BaseActivity {
         title = findViewById(R.id.plan_title);
         subtitle = findViewById(R.id.plan_subtitle);
         status = findViewById(R.id.plan_status);
-        sandbox = findViewById(R.id.sandbox_badge);
+        buy = findViewById(R.id.btn_buy);
+        payMethods = findViewById(R.id.pay_methods);
         resultCard = findViewById(R.id.result_card);
         resultText = findViewById(R.id.result_text);
         resultIcon = findViewById(R.id.result_icon);
@@ -96,23 +100,31 @@ public class PlanActivity extends BaseActivity {
         trial.setOnClickListener(SingleClick.of(v -> choose("trial")));
         free.setOnClickListener(SingleClick.of(v -> choose("free")));
         done.setOnClickListener(v -> leave());
-        monthly.setOnClickListener(SingleClick.of(v -> pay("monthly")));
-        yearly.setOnClickListener(SingleClick.of(v -> pay("yearly")));
+        // Tap a plan to choose it, then one Pay button: no payment starts from a stray tap on a card.
+        if (savedInstanceState != null) chosen = savedInstanceState.getString(STATE_CHOSEN, chosen);
+        monthly.setOnClickListener(v -> choosePlan("monthly"));
+        yearly.setOnClickListener(v -> choosePlan("yearly"));
+        buy.setOnClickListener(SingleClick.of(v -> pay(chosen)));
 
         NumberFormat n = NumberFormat.getIntegerInstance();
         ((TextView) findViewById(R.id.price_monthly)).setText(getString(R.string.price_fmt, n.format(PRICE_MONTHLY)));
         ((TextView) findViewById(R.id.price_yearly)).setText(getString(R.string.price_fmt, n.format(PRICE_YEARLY)));
         ((TextView) findViewById(R.id.yearly_save)).setText(getString(R.string.plan_yearly_save,
                 n.format(PRICE_MONTHLY * 12 - PRICE_YEARLY)));
-        monthly.setContentDescription(getString(R.string.cd_plan_monthly, n.format(PRICE_MONTHLY)));
-        yearly.setContentDescription(getString(R.string.cd_plan_yearly, n.format(PRICE_YEARLY)));
         addFeatures();
+        choosePlan(chosen);
 
         render(Account.entitlement(this));
         Account.refresh(this, (me, error) -> {
             if (!isFinishing() && me != null) render(me.entitlement);
         });
         handlePayReturn(getIntent());
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString(STATE_CHOSEN, chosen);
     }
 
     @Override
@@ -133,15 +145,27 @@ public class PlanActivity extends BaseActivity {
 
     private void addFeatures() {
         LinearLayout list = findViewById(R.id.features);
-        int[] icons = {R.drawable.ic_shield_check, R.drawable.ic_bubble, R.drawable.ic_history, R.drawable.ic_share};
         int[] texts = {R.string.feature_unlimited, R.string.feature_bubble, R.string.feature_insights, R.string.feature_family};
         LayoutInflater inflater = LayoutInflater.from(this);
-        for (int i = 0; i < icons.length; i++) {
-            View row = inflater.inflate(R.layout.item_info_row, list, false);
-            ((ImageView) row.findViewById(R.id.info_icon)).setImageResource(icons[i]);
-            ((TextView) row.findViewById(R.id.info_text)).setText(texts[i]);
+        for (int text : texts) {
+            View row = inflater.inflate(R.layout.item_feature_row, list, false);
+            ((TextView) row.findViewById(R.id.feature_text)).setText(text);
             list.addView(row);
         }
+    }
+
+    private void choosePlan(String plan) {
+        chosen = plan;
+        boolean yearlyChosen = "yearly".equals(plan);
+        yearly.setSelected(yearlyChosen);
+        monthly.setSelected(!yearlyChosen);
+        NumberFormat n = NumberFormat.getIntegerInstance();
+        String monthlyCd = getString(R.string.cd_plan_monthly, n.format(PRICE_MONTHLY));
+        String yearlyCd = getString(R.string.cd_plan_yearly, n.format(PRICE_YEARLY));
+        monthly.setContentDescription(yearlyChosen ? monthlyCd : getString(R.string.cd_plan_selected, monthlyCd));
+        yearly.setContentDescription(yearlyChosen ? getString(R.string.cd_plan_selected, yearlyCd) : yearlyCd);
+        buy.setText(getString(R.string.pay_btn_fmt, getString(R.string.price_fmt,
+                n.format(yearlyChosen ? PRICE_YEARLY : PRICE_MONTHLY))));
     }
 
     private void render(@Nullable ApiModels.Entitlement e) {
@@ -170,7 +194,6 @@ public class PlanActivity extends BaseActivity {
         trial.setVisibility(trialOk ? View.VISIBLE : View.GONE);
         trialNote.setVisibility(trialOk ? View.VISIBLE : View.GONE);
         free.setVisibility(reason == REASON_SIGNUP ? View.VISIBLE : View.GONE);
-        sandbox.setVisibility(e == null || e.sandbox ? View.VISIBLE : View.GONE);
 
         if (e != null && e.expiresAt != null && !ApiModels.Entitlement.FREE.equals(e.tier)) {
             String date = DateFormat.getMediumDateFormat(this).format(new Date((long) (e.expiresAt * 1000)));
@@ -341,6 +364,8 @@ public class PlanActivity extends BaseActivity {
         int offers = ok ? View.GONE : View.VISIBLE;
         monthly.setVisibility(offers);
         yearly.setVisibility(offers);
+        buy.setVisibility(offers);
+        payMethods.setVisibility(offers);
         featuresHeading.setVisibility(offers);
         features.setVisibility(offers);
         if (ok) {
@@ -367,6 +392,7 @@ public class PlanActivity extends BaseActivity {
         free.setEnabled(!b);
         monthly.setEnabled(!b);
         yearly.setEnabled(!b);
+        buy.setEnabled(!b);
     }
 
     @Nullable

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Premium pass: one dark tone with a slight shift toward the bottom, like a card catching light. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="24dp" />
+    <gradient android:angle="270" android:startColor="#2A2A2E" android:endColor="@color/pass_bg" />
+</shape>
